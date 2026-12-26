@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>CCNA 2027 · Exámenes interactivos — Dominio 5.0</title>
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0e1830; --card:#111c33; --card2:#152442; --line:#1e3a5f; --line2:#2a4d7a;
+  --sky:#38bdf8; --sky2:#7dd3fc; --text:#e8f1fc; --muted:#9db4d0; --muted2:#6f87a8;
+  --green:#22c55e; --green-bg:rgba(34,197,94,.14); --red:#f87171; --red-bg:rgba(239,68,68,.14);
+  --amber:#fbbf24;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:36px 36px;z-index:0}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:20px 16px 40px}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* Hero */
+.hero{padding:10px 2px 18px}
+.hero .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);border:1px solid var(--line2);background:rgba(56,189,248,.08);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:2rem;line-height:1.12;margin:14px 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--sky)}
+.hero p{color:var(--muted);margin:0;max-width:62ch;font-size:1rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:.85rem;color:var(--sky2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:600}
+
+/* Total progress */
+.total-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;margin:6px 0 20px}
+.total-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.total-top strong{font-size:1rem}
+.total-top span{color:var(--muted);font-size:.92rem}
+.bar{height:12px;background:#0a1526;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#0284c7,var(--sky));border-radius:999px;transition:width .4s ease}
+.total-nums{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.92rem}
+.total-nums b{color:var(--text)}
+
+/* Topic grid */
+.section-title{font-size:1.15rem;margin:22px 0 4px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.topic-card{text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text);display:flex;gap:14px;align-items:flex-start;min-height:44px;transition:border-color .15s,background .15s}
+.topic-card:hover{border-color:var(--sky);background:var(--card2)}
+.topic-num{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:#0a1a33;border:1px solid var(--line2);color:var(--sky);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.topic-body{flex:1;min-width:0}
+.topic-body h3{margin:0 0 3px;font-size:1.02rem;line-height:1.3}
+.topic-body p{margin:0;color:var(--muted);font-size:.9rem}
+.topic-status{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700}
+.badge{border-radius:999px;padding:4px 10px;font-size:.78rem;border:1px solid var(--line2);color:var(--muted)}
+.badge.done{color:#052e16;background:var(--green);border-color:var(--green)}
+.badge.part{color:#082f49;background:var(--sky);border-color:var(--sky)}
+.mini-bar{flex:1;height:7px;background:#0a1526;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.mini-bar>i{display:block;height:100%;background:var(--sky)}
+.topic-arrow{flex:0 0 auto;color:var(--sky);font-size:1.3rem;font-weight:800;align-self:center}
+
+/* Quiz */
+.view{display:none}
+.view.active{display:block}
+.quiz-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back-btn{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;min-height:44px;font-size:.95rem}
+.quiz-head .qcode{font-family:ui-monospace,Menlo,monospace;color:var(--sky);font-weight:800}
+.quiz-head h2{font-size:1.15rem;margin:0;line-height:1.3}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem;font-weight:700;flex-wrap:wrap}
+.qmeta .score-live{color:var(--sky2)}
+.qtext{font-size:1.18rem;line-height:1.45;font-weight:700;margin:12px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#0d1930;border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px;font-size:1rem;line-height:1.45;min-height:52px}
+.opt .letter{flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:#13294d;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--sky);font-size:.9rem;margin-top:1px}
+.opt:not(:disabled):hover{border-color:var(--sky)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{border-color:var(--green);background:var(--green-bg)}
+.opt.correct .letter{background:var(--green);color:#052e16;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-bg)}
+.opt.wrong .letter{background:var(--red);color:#450a0a;border-color:var(--red)}
+.opt.dim{opacity:.55}
+.feedback{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-bg);border-color:var(--green)}
+.feedback.bad{background:var(--red-bg);border-color:#b91c1c}
+.feedback .verdict{font-weight:800;font-size:1.02rem;margin:0 0 4px}
+.feedback.ok .verdict{color:#4ade80}
+.feedback.bad .verdict{color:#fca5a5}
+.feedback p{margin:0;color:var(--text);font-size:.97rem}
+.next-row{margin-top:16px;display:flex;justify-content:flex-end}
+.primary-btn{background:var(--sky);color:#082f49;border:none;border-radius:12px;padding:13px 22px;font-weight:800;font-size:1rem;min-height:48px}
+.primary-btn:hover{background:var(--sky2)}
+.ghost-btn{background:transparent;color:var(--sky2);border:1px solid var(--line2);border-radius:12px;padding:12px 20px;font-weight:700;font-size:1rem;min-height:48px}
+
+/* Result */
+.result-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center}
+.result-score{font-size:3.2rem;font-weight:900;line-height:1;color:var(--sky)}
+.result-score small{font-size:1.3rem;color:var(--muted)}
+.result-msg{font-size:1.2rem;font-weight:800;margin:12px 0 6px}
+.result-detail{color:var(--muted);margin:0 auto;max-width:52ch}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.stars{font-size:1.4rem;letter-spacing:.2em;color:var(--amber);margin-top:6px;min-height:1.4em}
+
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted2);font-size:.88rem;text-align:center}
+.howto{background:rgba(56,189,248,.06);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.howto strong{color:var(--text)}
+@media(max-width:420px){.hero h1{font-size:1.7rem}.qtext{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MENU VIEW -->
+  <section id="view-menu" class="view active">
+    <div class="hero">
+      <span class="kicker">CCNA 2027 · 200-301 v1.1</span>
+      <h1>Exámenes de práctica<br><span>Dominio 5.0</span></h1>
+      <p>AI, Network Operations and Management. Seis exámenes cortos, uno por tema de la serie: IA en operaciones, gestión de red, SNMP, Ansible y Syslog. Tocas una respuesta y al instante sabes si acertaste y por qué.</p>
+      <div class="meta">
+        <span class="chip">6 temas</span>
+        <span class="chip">54 preguntas</span>
+        <span class="chip">9 por examen</span>
+        <span class="chip">Retroalimentación inmediata</span>
+      </div>
+    </div>
+
+    <div class="total-card" aria-label="Progreso total">
+      <div class="total-top"><strong>Tu progreso en el Dominio 5</strong><span id="total-label">0 de 6 temas completados</span></div>
+      <div class="bar"><i id="total-bar"></i></div>
+      <div class="total-nums">
+        <span>Aciertos: <b id="total-hits">0 / 54</b></span>
+        <span>Avance: <b id="total-pct">0%</b></span>
+      </div>
+    </div>
+
+    <div class="howto"><strong>Cómo funciona:</strong> entra a un tema, responde pregunta por pregunta y lee la explicación de cada respuesta. Al final ves tu resultado y puedes reintentar. Tu avance se guarda solo mientras tengas abierta esta página.</div>
+
+    <h2 class="section-title">Elige un tema</h2>
+    <p class="section-sub">En el orden de la serie de videos: del 5.1 al 5.6.</p>
+    <div class="grid" id="topic-grid"></div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view" aria-live="polite">
+    <div class="quiz-head">
+      <button class="back-btn" id="btn-back" type="button">← Menú</button>
+      <span class="qcode" id="quiz-code">1.1</span>
+      <h2 id="quiz-title">Tema</h2>
+    </div>
+    <div class="qcard">
+      <div class="qmeta"><span id="q-progress">Pregunta 1 de 9</span><span class="score-live" id="q-score">Aciertos: 0</span></div>
+      <div class="bar" style="margin-top:10px"><i id="q-bar"></i></div>
+      <p class="qtext" id="q-text"></p>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback">
+        <p class="verdict" id="q-verdict"></p>
+        <p id="q-exp"></p>
+      </div>
+      <div class="next-row"><button class="primary-btn" id="btn-next" type="button" style="display:none">Siguiente →</button></div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="view-result" class="view">
+    <div class="result-card">
+      <div style="color:var(--sky);font-weight:800;letter-spacing:.1em;font-size:.85rem" id="result-code">TEMA 1.1</div>
+      <div class="stars" id="result-stars" aria-hidden="true"></div>
+      <div class="result-score"><span id="result-score">0</span><small> / 9</small></div>
+      <p class="result-msg" id="result-msg"></p>
+      <p class="result-detail" id="result-detail"></p>
+      <div class="result-actions">
+        <button class="primary-btn" id="btn-retry" type="button">↻ Reintentar tema</button>
+        <button class="ghost-btn" id="btn-menu2" type="button">Volver al menú</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Serie CCNA 2027 de Fernando · Material de práctica, no es el examen oficial de Cisco.</footer>
+</div>
+
+<script>
+var TOPICS=[{"id": "5.1", "qs": [{"c": 0, "e": "El agente no solo conversa: percibe, decide y actúa con herramientas. Por eso su supervisión importa más, no menos.", "o": ["Puede planear y ejecutar acciones en varias etapas (consultar sistemas, correr diagnósticos, proponer o aplicar cambios) para cumplir un objetivo", "Usa modelos más grandes", "Responde más rápido", "No necesita datos"], "q": "¿Qué distingue a un sistema de IA agéntica de un chatbot común?"}, {"c": 1, "e": "El agente hace el trabajo pesado de reunir y ordenar información; las decisiones con impacto quedan en manos humanas.", "o": ["Aplicar cambios de configuración sin revisión", "Recolectar datos de varios sistemas, correlacionar eventos y preparar un diagnóstico con la evidencia para el ingeniero", "Apagar equipos que «parecen» fallar", "Compartir credenciales entre sistemas"], "q": "En operaciones de red, un uso típico y prudente de un agente de IA es…"}, {"c": 3, "e": "Aprobar antes de aplicar: el agente propone el cambio y muestra su evidencia; la persona autoriza. Es el freno de seguridad del sistema.", "o": ["Que el agente imita a un humano", "Que un humano escribe todo el código", "Que el humano queda fuera del proceso", "Que las acciones sensibles del agente requieren aprobación humana antes de ejecutarse"], "q": "«Human-in-the-loop» significa…"}, {"c": 0, "e": "Velocidad × error = daño rápido. Por eso se limitan permisos, alcance y se exige reversibilidad.", "o": ["Un diagnóstico erróneo puede escalar a cambios dañinos en producción, ejecutados muy rápido y a gran escala", "Los logs se llenan de colores", "Gasta menos electricidad", "Ninguno, la IA no se equivoca"], "q": "Riesgo real de dejar a un agente actuar sin límites:"}, {"c": 1, "e": "Mínimo privilegio también para la IA: primero observa y sugiere; operar viene después, con bitácora completa.", "o": ["Compartir una cuenta entre todos los agentes", "Empezar con permisos de solo lectura y ampliarlos por niveles según se gane confianza", "No registrar lo que hace", "Darle acceso total de administrador desde el día uno"], "q": "Buena práctica al dar herramientas a un agente de red:"}, {"c": 3, "e": "Sin registro de acciones y razonamiento no hay auditoría ni aprendizaje del incidente: cada acción del agente debe quedar en bitácora.", "o": ["Para que el agente se vea profesional", "Para gastar más almacenamiento", "Para entrenar a los usuarios", "Para poder auditar qué hizo, con qué datos y por qué, y revertir si algo salió mal"], "q": "¿Por qué la trazabilidad es clave en IA agéntica?"}, {"c": 2, "e": "Ni obediencia ciega ni desprecio: la IA propone, la evidencia decide. Verificar contra la fuente real es el hábito profesional.", "o": ["Ignorarla siempre", "Aplicarla sin preguntar", "Pedirle la evidencia (datos, comandos, fuentes) y verificarla contra los sistemas reales antes de decidir", "Reiniciar el agente"], "q": "Ante una recomendación del agente que contradice tu experiencia, lo correcto es…"}, {"c": 3, "e": "Detectar patrones y explicarlos con datos es donde el agente brilla; decidir la inversión sigue siendo humano.", "o": ["Bloquear a los usuarios de ese horario", "Comprar más ancho de banda solo", "Ignorarlo si nadie se queja", "Correlacionar horarios, aplicaciones y dispositivos, y presentar el patrón con datos para planear la solución"], "q": "Un agente que monitorea la red detecta saturación en un enlace cada día a la misma hora. Su mejor aporte inicial:"}, {"c": 1, "e": "Guardarraíles: alcance, horario, aprobación y reversa. La autonomía se diseña, no se improvisa.", "o": ["Que no avise a nadie", "Ventanas de cambio, alcance definido (qué equipos/qué comandos) y plan de reversa obligatorio", "Que trabaje solo de noche", "Que use la cuenta del director"], "q": "¿Qué límite conviene poner a un agente con capacidad de aplicar cambios?"}], "sub": "Agentes que ejecutan tareas: potencia con supervisión", "title": "IA agéntica en operaciones de red"}, {"id": "5.2", "qs": [{"c": 1, "e": "Contexto + tarea + formato + límites. «Explica como si…» y pedir la respuesta en tabla o pasos cambia mucho la calidad.", "o": ["Solo la pregunta, lo más corta posible", "Contexto (equipos, versiones, topología), la tarea concreta, el formato de salida esperado y restricciones", "Insultos para que se esfuerce", "Toda la configuración con contraseñas, para que «vea todo»"], "q": "Un prompt eficaz para una tarea de red incluye típicamente…"}, {"c": 2, "e": "Lo que pegas puede salir de tu control: se sanitiza (quitar secretos y datos sensibles) antes de compartir cualquier salida de comandos.", "o": ["Una descripción del síntoma", "El nombre del protocolo", "Credenciales, claves, IPs sensibles ni configuraciones completas sin sanitizar", "El modelo del router"], "q": "¿Qué NUNCA debe pegarse en un prompt hacia una IA externa?"}, {"c": 3, "e": "La IA redacta con total seguridad incluso cuando inventa. Todo comando generado se valida contra fuentes oficiales y se prueba en laboratorio.", "o": ["Pegarla en producción directo", "Pedirle que la aplique ella misma", "Cambiarle solo el hostname", "Verificarla línea por línea contra la documentación y tu diseño: la IA puede inventar comandos o parámetros (alucinación)"], "q": "La IA te entrega una configuración de OSPF lista para pegar. Antes de usarla debes…"}, {"c": 3, "e": "Por eso la verificación no es desconfianza personal: es el control de calidad estándar al trabajar con estos modelos.", "o": ["Un error de red", "Un tipo de ataque", "Un modo de ahorro de energía", "Cuando el modelo produce información falsa pero con apariencia convincente (comandos inexistentes, datos inventados)"], "q": "«Alucinación» en IA generativa es…"}, {"c": 1, "e": "Mostrarle un ejemplo de «así quiero el análisis» ancla el formato y el nivel de detalle mejor que cualquier adjetivo.", "o": ["Hacer la misma pregunta 10 veces", "Dar uno o dos ejemplos resueltos del formato esperado (few-shot) y la salida cruda a analizar", "Pedir «hazlo bien»", "Escribir todo en mayúsculas"], "q": "Técnica para mejorar respuestas en tareas repetitivas (ej. analizar salidas de comandos):"}, {"c": 2, "e": "El rol enfoca la respuesta: no es magia, es contexto. Se combina con la tarea y las restricciones.", "o": ["Que responda más rápido", "Engañarla", "Ajustar el tono, el nivel técnico y el tipo de observaciones que entrega", "Saltarse las políticas de uso"], "q": "Pedir a la IA que asuma un rol («Actúa como ingeniero de redes senior revisando un diseño…») sirve para…"}, {"c": 1, "e": "Trabajar con IA es una conversación de ida y vuelta: cada iteración con retroalimentación específica mejora la salida.", "o": ["Copiarlo igual", "Iterar: agrega el dato que faltaba, muestra qué parte está mal y pide el ajuste concreto", "Pedir lo mismo con otras palabras idénticas", "Descartar la IA para siempre"], "q": "El resultado de la IA es genérico y no te sirve. El siguiente paso más eficaz:"}, {"c": 1, "e": "Buen prompt = buen ticket: síntoma, alcance, cambios y descartes previos. La IA ordena hipótesis; tú las compruebas.", "o": ["Una foto del rack", "Síntoma concreto, alcance (quiénes/cuándo), cambios recientes y lo ya probado, pidiendo hipótesis ordenadas por probabilidad", "«La red no funciona, ¿qué hago?»", "Solo el nombre del proveedor"], "q": "Para analizar un problema real con ayuda de IA, el prompt más útil parte de…"}, {"c": 0, "e": "La herramienta multiplica tu velocidad, no tu criterio: la firma del cambio sigue siendo tuya.", "o": ["La IA acelera el análisis, pero la responsabilidad de verificar y decidir es del ingeniero", "La IA reemplaza la documentación oficial", "Si suena seguro, es correcto", "Todo lo generado se puede publicar tal cual"], "q": "Regla de oro al usar IA generativa en operaciones:"}], "sub": "Pedir bien para operar mejor (y verificar siempre)", "title": "Prompts para IA generativa"}, {"id": "5.3", "qs": [{"c": 3, "e": "Es el método clásico: control total, pero no escala. Con 200 switches, un cambio «simple» son 200 sesiones.", "o": ["Administrar la red desde una app móvil", "Dejar que los equipos se autoconfiguren", "Gestionar solo los servidores", "Configurar y mantener cada equipo individualmente, típicamente por su CLI"], "q": "La gestión «por dispositivo» (device-by-device) consiste en…"}, {"c": 0, "e": "El controlador centraliza las decisiones y los equipos ejecutan: políticas consistentes y cambios masivos en minutos.", "o": ["Una vista y control centralizados: el controlador programa los equipos vía APIs y las políticas se definen una sola vez", "Más cables", "Eliminar los protocolos de routing", "Que cada equipo se gestione solo"], "q": "La gestión basada en controlador (SDN) aporta…"}, {"c": 1, "e": "Ejemplos tipo dashboard en la nube: alta de sitios, monitoreo y cambios desde cualquier lugar; el plano de datos sigue local si se cae el acceso.", "o": ["Los equipos se configuran por USB", "La plataforma de administración vive fuera del sitio: se gestiona todo desde un panel web, sin mantener un servidor local de gestión", "La red funciona sin controladores", "Los equipos dejan de necesitar Internet"], "q": "En la gestión desde la nube, la diferencia práctica es…"}, {"c": 2, "e": "La red queda descrita en texto: se revisa como código, se versiona en Git y se reaplica igual en todos lados (idempotencia).", "o": ["Programar en ensamblador", "Que el código reemplaza al hardware", "Definir la infraestructura en archivos de código versionables, de los que se genera/aplica la configuración de forma repetible", "Escribir la configuración en papel"], "q": "Infraestructura como código (IaC) significa…"}, {"c": 3, "e": "El error humano de copiar/pegar mal es la causa número uno de caídas: automatizar lo repetitivo lo reduce drásticamente.", "o": ["Elimina a los ingenieros", "Funciona sin conocer la red", "No requiere planificación", "Consistencia y velocidad: la misma tarea se ejecuta igual en todos los equipos, sin errores de tecleo"], "q": "Ventaja central de la automatización frente a la gestión manual:"}, {"c": 3, "e": "Madurez operativa = usar cada herramienta donde rinde: la CLI no muere, deja de ser el martillo para todo.", "o": ["Cambiar de enfoque cada semana", "Elegir uno para siempre", "Usar solo papel y lápiz", "Combinar: controlador/nube para lo masivo, automatización para cambios repetitivos y CLI para diagnóstico fino"], "q": "Un enfoque NO elimina a los demás. Lo habitual en una red real es…"}, {"c": 0, "e": "NETCONF/RESTCONF y APIs REST son el idioma entre el controlador/la automatización y los equipos.", "o": ["Que sistemas externos (controladores, scripts, plataformas) consulten y configuren los equipos de forma estructurada y automática", "Duplicar el ancho de banda", "Apagar la CLI", "Nada, son solo para programadores web"], "q": "Las APIs en la gestión moderna permiten…"}, {"c": 3, "e": "Por eso se prueba en laboratorio, se aplica por etapas y se mantiene reversa: automatizar con disciplina, no con fe.", "o": ["La red se vuelve más lenta", "Se acaba el almacenamiento", "Ninguno", "Un error se replica en TODOS los equipos a la vez: la automatización amplifica aciertos y errores por igual"], "q": "Riesgo de automatizar sin control de cambios ni pruebas:"}, {"c": 2, "e": "Es la misma idea que auditar con AAA pero para la configuración deseada: cada cambio queda firmado y es reversible.", "o": ["Direcciones IP automáticas", "Mayor velocidad de puerto", "Historial de cambios: quién cambió qué, cuándo, y poder volver a una versión anterior conocida", "Solo respaldo de archivos"], "q": "El control de versiones (Git) en IaC aporta a la red…"}], "sub": "Por dispositivo, nube, controlador, automatización e IaC", "title": "Enfoques de gestión de red"}, {"id": "5.4", "qs": [{"c": 2, "e": "El NMS (manager) pregunta y recibe avisos; cada router/switch corre un agente que conoce sus propios datos.", "o": ["Dos tipos de cable", "Dos comunidades distintas", "El sistema de gestión que consulta (manager) y el software en el equipo que responde y reporta (agente)", "El administrador y su asistente"], "q": "En SNMP, el «manager» y el «agente» son…"}, {"c": 0, "e": "Get lee, Set escribe (con cuidado), Trap avisa sin confirmar e Inform avisa y espera acuse de recibo.", "o": ["Get, Set, Trap e Inform", "Open, Read, Write, Close", "Start, Stop, Restart", "Push, Pull, Pop"], "q": "Operaciones básicas de SNMP:"}, {"c": 1, "e": "Sin MIB no sabes qué significa cada número: el agente expone variables con dirección (OID) dentro de esa estructura.", "o": ["Un tipo de contraseña y su longitud", "El OID identifica cada dato gestionable (ej. uso de CPU) y la MIB es el catálogo/árbol que los organiza", "Una VLAN y su nombre", "Un puerto y un protocolo"], "q": "¿Qué es un OID y una MIB?"}, {"c": 0, "e": "161 = el manager pregunta al agente; 162 = el agente avisa al manager. (514 es syslog, no confundir.)", "o": ["UDP 161 para consultas y UDP 162 para traps hacia el manager", "TCP 22", "UDP 514", "TCP 443"], "q": "Puertos de SNMP:"}, {"c": 3, "e": "Quien capture la community puede leer (y con «private», hasta escribir) el equipo. Por eso v3 es el estándar serio.", "o": ["Usan demasiada CPU", "No soportan traps", "Solo funcionan en IPv4", "La «community string» viaja en texto plano y suele quedar en «public»/«private» por defecto"], "q": "El problema de seguridad de SNMPv1 y v2c es que…"}, {"c": 3, "e": "v3 trae usuarios con credenciales, integridad y privacidad: gestión segura de verdad.", "o": ["Más velocidad", "Direcciones IPv6 ilimitadas", "Una interfaz gráfica", "Autenticación y cifrado por usuario (authPriv), sin community en claro"], "q": "SNMPv3 mejora a v2c porque agrega…"}, {"c": 0, "e": "Polling da tendencias (gráficas de uso); traps dan inmediatez (avisos de eventos). Se usan juntos.", "o": ["El trap lo envía el agente por iniciativa propia cuando ocurre un evento (ej. interfaz caída); el polling es el manager preguntando cada cierto tiempo", "Son lo mismo", "El polling solo sirve de noche", "El trap lo inicia el manager"], "q": "Diferencia entre un trap y una consulta periódica (polling):"}, {"c": 2, "e": "La lectura también es poder: se cambian las communities, se restringen por ACL a los servidores de gestión y se migra a v3.", "o": ["SNMP se apaga solo", "Nada, es inofensiva", "Cualquiera en la red puede extraer la topología, versiones y tablas completas: un mapa gratis para un atacante", "Los traps dejan de llegar"], "q": "¿Qué pasa si dejas la community «public» de solo lectura en todos los equipos?"}, {"c": 1, "e": "Consultar cada pocos minutos y guardar la serie: así nacen las gráficas de capacidad y las alertas por umbral.", "o": ["Solo datos en tiempo real sin histórico", "El polling periódico de los OID correspondientes desde la plataforma de monitoreo", "Nada, eso es de syslog", "Los traps únicamente"], "q": "Para graficar el uso de CPU y memoria de todos los equipos durante el mes, SNMP aporta…"}], "sub": "Manager y agente: consultar, recibir traps y versiones", "title": "SNMP en operaciones de red"}, {"id": "5.5", "qs": [{"c": 1, "e": "El nodo de control empuja las tareas; en equipos de red se apoya en SSH y módulos de red. Menos huella, despliegue más simple.", "o": ["No necesita red", "No instala software permanente en los equipos: se conecta por SSH (o APIs) desde el nodo de control", "No usa archivos de configuración", "Trabaja sin inventario"], "q": "Ansible se describe como una herramienta de automatización «sin agente» porque…"}, {"c": 2, "e": "YAML legible por humanos: hosts, tareas y módulos. Se versiona en Git como cualquier código (IaC).", "o": ["Un manual en PDF", "Un tipo de interfaz", "Un archivo YAML que declara las tareas a ejecutar sobre un grupo de equipos", "La lista de contraseñas"], "q": "Un «playbook» de Ansible es…"}, {"c": 0, "e": "Sin inventario no hay blancos: los playbooks se aplican a grupos del inventario, no a equipos sueltos tecleados a mano.", "o": ["Los equipos a gestionar, organizados en grupos (ej. [switches], [routers]) con sus variables", "El stock de cables", "Las rutas de la red", "Los usuarios de AAA"], "q": "El «inventario» en Ansible define…"}, {"c": 0, "e": "Ansible declara el estado deseado y solo actúa si difiere: correrlo dos veces es seguro.", "o": ["Ejecutar el playbook varias veces deja el mismo estado final, sin duplicar ni romper cambios ya aplicados", "Solo se puede correr una vez", "Cada corrida cambia algo distinto", "La tarea corre muy rápido"], "q": "«Idempotencia» en automatización significa que…"}, {"c": 3, "e": "El playbook encadena módulos: cada uno hace una cosa bien (configurar una interfaz, guardar la config, obtener hechos).", "o": ["Los cables de consola", "Grupos de usuarios", "Piezas de hardware", "Las unidades de trabajo reutilizables que ejecutan cada tarea (ej. aplicar una configuración, consultar datos)"], "q": "Los «módulos» de Ansible son…"}, {"c": 3, "e": "Nada de Telnet en claro: SSH y las colecciones oficiales (ej. cisco.ios) con módulos como ios_config.", "o": ["Un agente instalado en el router", "Telnet siempre", "Bluetooth", "SSH con el tipo de conexión de red (network_cli) y colecciones de módulos Cisco"], "q": "Para equipos Cisco IOS XE, la conexión típica de Ansible usa…"}, {"c": 2, "e": "Automatización sin control de versiones es un script suelto que nadie se atreve a tocar: Git lo vuelve trabajo en equipo.", "o": ["Ocupan menos espacio", "Ansible corre más rápido", "Control de cambios y revisión por pares: cada automatización queda auditada y es reversible", "No se necesita inventario"], "q": "Ventaja de guardar los playbooks en un repositorio Git:"}, {"c": 2, "e": "El modo check muestra qué cambiaría sin tocar nada: la revisión previa evita replicar un error a toda la red.", "o": ["Borrar las configuraciones actuales", "Apagar el monitoreo", "Correrlo primero en modo de prueba («check mode») o en un laboratorio y revisar las diferencias", "Correrlo en todos los equipos a la vez"], "q": "Antes de aplicar un playbook a producción, la práctica prudente es…"}, {"c": 0, "e": "Con los hechos, el mismo playbook se adapta: «si la versión es X, aplica esto; si es Y, aquello».", "o": ["Conocer versión de software, modelo e interfaces, y decidir tareas según esa información", "Generar traps", "Cambiar contraseñas", "Nada en redes"], "q": "Un dato que Ansible puede recolectar automáticamente de los equipos («facts») sirve para…"}], "sub": "Playbooks YAML, inventario e idempotencia", "title": "Gestión con Ansible"}, {"id": "5.6", "qs": [{"c": 0, "e": "0 emergencias, 1 alertas, 2 crítico, 3 errores, 4 advertencias, 5 notificaciones, 6 informativo, 7 debugging. El 0 manda.", "o": ["0 (emergencias, sistema inutilizable) a 7 (depuración): entre menor el número, más grave", "7 (peor) a 0 (informativo)", "A a F", "1 (peor) a 10 (informativo)"], "q": "Los niveles de severidad syslog van de…"}, {"c": 1, "e": "El número tras el guion es la severidad: LINK-5 = notificación de que una interfaz cambió de estado.", "o": ["0", "5 (notificaciones: un cambio de estado normal pero significativo)", "7", "3"], "q": "El mensaje «%LINK-5-CHANGED» es de severidad…"}, {"c": 3, "e": "Formato: %FACILITY-SEVERIDAD-MNEMÓNICO. La facility dice quién lo generó (LINK, OSPF, SYS…), el número qué tan grave es.", "o": ["La fecha", "El nombre del equipo", "La severidad", "La facility: el subsistema que generó el mensaje"], "q": "En «%LINEPROTO-5-UPDOWN», la parte «LINEPROTO» es…"}, {"c": 3, "e": "El nivel configurado es un techo de gravedad: trap warnings manda 0,1,2,3 y 4. Debugging (7) mandaría todo… y ahogaría la red.", "o": ["Todos, sin filtro", "Solo los de nivel 4", "Los de nivel 4 a 7", "Los de severidad 0 a 4 (del nivel indicado hacia los más graves)"], "q": "Configuras «logging trap warnings». ¿Qué mensajes se envían al servidor syslog?"}, {"c": 1, "e": "Buffer local = memoria corta y volátil. El servidor central es la caja negra de la red: búsqueda, retención y correlación.", "o": ["Porque es obligatorio por ley en todos los países", "Porque si el equipo cae o es comprometido, sus logs locales pueden perderse: el servidor central conserva la evidencia y permite correlacionar toda la red", "Porque el equipo no tiene memoria", "Porque así los logs se borran solos"], "q": "¿Por qué enviar los logs a un servidor syslog central en vez de dejarlos solo en el equipo?"}, {"c": 0, "e": "UDP 514 es el clásico (sin confirmación); para entornos serios hay syslog sobre TCP/TLS. Ojo: 162 es de traps SNMP.", "o": ["UDP 514 (tradicional; existen variantes con TCP y TLS)", "TCP 49", "TCP 514 con cifrado", "UDP 162"], "q": "Puerto y transporte clásico de syslog:"}, {"c": 2, "e": "Sin relojes sincronizados, reconstruir «qué pasó primero» entre equipos es imposible. NTP es el cimiento de la bitácora.", "o": ["Que todos tengan el mismo hostname", "Que el servidor sea Cisco", "Que los relojes estén sincronizados con NTP", "Que usen la misma VLAN"], "q": "Para que los logs de muchos equipos se puedan correlacionar por hora, es indispensable…"}, {"c": 2, "e": "Nivel 7 registra TODO el detalle interno: en un equipo cargado puede saturar CPU y consola. Se captura lo necesario y se apaga.", "o": ["Hay que subir la severidad a 0", "Los debug son inofensivos", "Los mensajes de nivel 7 son masivos: el debugging se usa con filtros, por poco tiempo y con cautela en producción", "Syslog no sirve"], "q": "Un ingeniero activa «debug» en producción y el CPU se dispara. La lección:"}, {"c": 1, "e": "Con esos campos el servidor puede filtrar («todo lo de OSPF nivel 3 o peor de ayer») y construir alertas útiles.", "o": ["Solo el texto del evento", "Marca de tiempo, nombre del equipo, facility, severidad y la descripción del evento", "La contraseña del administrador", "La tabla de rutas completa"], "q": "¿Qué información lleva típicamente un mensaje syslog?"}], "sub": "Niveles de severidad, facilities y el servidor de logs", "title": "Syslog"}];
+var TOTQ=TOPICS.reduce(function(a,t){return a+t.qs.length},0);
+
+var state={best:{},done:{},cur:-1,idx:0,score:0,answered:false};
+var LETTERS=["A","B","C","D"];
+function $(id){return document.getElementById(id)}
+function show(view){
+  ["view-menu","view-quiz","view-result"].forEach(function(v){$(v).classList.remove("active")});
+  $(view).classList.add("active");
+  window.scrollTo(0,0);
+}
+function renderMenu(){
+  var grid=$("topic-grid");grid.innerHTML="";
+  var totalHits=0,doneCount=0;
+  TOPICS.forEach(function(t,i){
+    var best=state.best[i];var done=state.done[i];
+    if(typeof best==="number")totalHits+=best;
+    if(done)doneCount++;
+    var btn=document.createElement("button");btn.type="button";btn.className="topic-card";
+    var status;
+    if(done&&typeof best==="number"){
+      status='<span class="badge done">✓ Completado · '+best+'/9</span><span class="mini-bar"><i style="width:'+Math.round(best/9*100)+'%"></i></span>';
+    }else{
+      status='<span class="badge">Sin empezar · 9 preguntas</span>';
+    }
+    btn.innerHTML='<span class="topic-num">'+t.id+'</span><span class="topic-body"><h3>'+t.title+'</h3><p>'+t.sub+'</p><span class="topic-status">'+status+'</span></span><span class="topic-arrow">›</span>';
+    btn.addEventListener("click",function(){startQuiz(i)});
+    grid.appendChild(btn);
+  });
+  $("total-hits").textContent=totalHits+" / "+TOTQ;
+  $("total-pct").textContent=Math.round(totalHits/TOTQ*100)+"%";
+  $("total-bar").style.width=(totalHits/TOTQ*100)+"%";
+  $("total-label").textContent=doneCount+" de 6 temas completados";
+}
+function startQuiz(i){
+  state.cur=i;state.idx=0;state.score=0;state.answered=false;
+  var t=TOPICS[i];
+  $("quiz-code").textContent=t.id;
+  $("quiz-title").textContent=t.title;
+  show("view-quiz");
+  renderQuestion();
+}
+function renderQuestion(){
+  var t=TOPICS[state.cur];var item=t.qs[state.idx];
+  state.answered=false;
+  $("q-progress").textContent="Pregunta "+(state.idx+1)+" de 9";
+  $("q-score").textContent="Aciertos: "+state.score;
+  $("q-bar").style.width=((state.idx)/9*100)+"%";
+  $("q-text").textContent=item.q;
+  var box=$("q-opts");box.innerHTML="";
+  item.o.forEach(function(opt,oi){
+    var b=document.createElement("button");b.type="button";b.className="opt";
+    b.innerHTML='<span class="letter">'+LETTERS[oi]+'</span><span>'+opt+'</span>';
+    b.addEventListener("click",function(){answer(oi)});
+    box.appendChild(b);
+  });
+  $("q-feedback").className="feedback";
+  $("btn-next").style.display="none";
+}
+function answer(oi){
+  if(state.answered)return;
+  state.answered=true;
+  var t=TOPICS[state.cur];var item=t.qs[state.idx];
+  var ok=(oi===item.c);
+  if(ok)state.score++;
+  var btns=$("q-opts").children;
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled=true;
+    if(k===item.c)btns[k].classList.add("correct");
+    else if(k===oi)btns[k].classList.add("wrong");
+    else btns[k].classList.add("dim");
+  }
+  var fb=$("q-feedback");fb.classList.add("show");fb.classList.add(ok?"ok":"bad");
+  $("q-verdict").textContent=ok?"✓ ¡Correcto!":"✗ Incorrecto — la correcta es "+LETTERS[item.c];
+  $("q-exp").textContent=item.e;
+  $("q-score").textContent="Aciertos: "+state.score;
+  $("q-bar").style.width=((state.idx+1)/9*100)+"%";
+  var nb=$("btn-next");
+  nb.textContent=(state.idx===8)?"Ver resultado →":"Siguiente →";
+  nb.style.display="inline-block";
+  nb.focus();
+}
+function nextQuestion(){
+  if(state.idx<8){state.idx++;renderQuestion();}
+  else{finishQuiz();}
+}
+function finishQuiz(){
+  var i=state.cur;var s=state.score;
+  if(typeof state.best[i]!=="number"||s>state.best[i])state.best[i]=s;
+  state.done[i]=true;
+  var t=TOPICS[i];
+  $("result-code").textContent="TEMA "+t.id+" · "+t.title.toUpperCase();
+  $("result-score").textContent=s;
+  var msg,detail,stars;
+  if(s===9){msg="🏆 ¡Dominio total!";detail="Sacaste 9 de 9 en "+t.title+". Este tema ya es tuyo: pasa al siguiente.";stars="★★★";}
+  else if(s>=7){msg="¡Muy bien! Casi perfecto.";detail="Con "+s+" de 9 ya dominas "+t.title+". Repasa las explicaciones de las que fallaste y quedas listo.";stars="★★☆";}
+  else if(s>=5){msg="Vas bien, pero toca repasar.";detail="Con "+s+" de 9, repasa este tema con el video de la serie y vuelve a intentarlo: las explicaciones de cada pregunta son tu guía.";stars="★☆☆";}
+  else{msg="A volver a ver el video.";detail="Con "+s+" de 9, lo mejor es volver a ver el video de "+t.title+" de la serie CCNA 2027 y reintentar el examen con calma.";stars="☆☆☆";}
+  $("result-stars").textContent=stars;
+  $("result-msg").textContent=msg;
+  $("result-detail").textContent=detail;
+  show("view-result");
+}
+$("btn-next").addEventListener("click",nextQuestion);
+$("btn-back").addEventListener("click",function(){renderMenu();show("view-menu")});
+$("btn-menu2").addEventListener("click",function(){renderMenu();show("view-menu")});
+$("btn-retry").addEventListener("click",function(){startQuiz(state.cur)});
+renderMenu();
+</script>
+</body>
+</html>

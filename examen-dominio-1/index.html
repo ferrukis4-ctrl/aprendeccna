@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>CCNA 2027 · Exámenes interactivos — Dominio 1.0</title>
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0e1830; --card:#111c33; --card2:#152442; --line:#1e3a5f; --line2:#2a4d7a;
+  --sky:#38bdf8; --sky2:#7dd3fc; --text:#e8f1fc; --muted:#9db4d0; --muted2:#6f87a8;
+  --green:#22c55e; --green-bg:rgba(34,197,94,.14); --red:#f87171; --red-bg:rgba(239,68,68,.14);
+  --amber:#fbbf24;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:36px 36px;z-index:0}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:20px 16px 40px}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* Hero */
+.hero{padding:10px 2px 18px}
+.hero .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);border:1px solid var(--line2);background:rgba(56,189,248,.08);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:2rem;line-height:1.12;margin:14px 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--sky)}
+.hero p{color:var(--muted);margin:0;max-width:62ch;font-size:1rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:.85rem;color:var(--sky2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:600}
+
+/* Total progress */
+.total-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;margin:6px 0 20px}
+.total-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.total-top strong{font-size:1rem}
+.total-top span{color:var(--muted);font-size:.92rem}
+.bar{height:12px;background:#0a1526;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#0284c7,var(--sky));border-radius:999px;transition:width .4s ease}
+.total-nums{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.92rem}
+.total-nums b{color:var(--text)}
+
+/* Topic grid */
+.section-title{font-size:1.15rem;margin:22px 0 4px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.topic-card{text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text);display:flex;gap:14px;align-items:flex-start;min-height:44px;transition:border-color .15s,background .15s}
+.topic-card:hover{border-color:var(--sky);background:var(--card2)}
+.topic-num{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:#0a1a33;border:1px solid var(--line2);color:var(--sky);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.topic-body{flex:1;min-width:0}
+.topic-body h3{margin:0 0 3px;font-size:1.02rem;line-height:1.3}
+.topic-body p{margin:0;color:var(--muted);font-size:.9rem}
+.topic-status{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700}
+.badge{border-radius:999px;padding:4px 10px;font-size:.78rem;border:1px solid var(--line2);color:var(--muted)}
+.badge.done{color:#052e16;background:var(--green);border-color:var(--green)}
+.badge.part{color:#082f49;background:var(--sky);border-color:var(--sky)}
+.mini-bar{flex:1;height:7px;background:#0a1526;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.mini-bar>i{display:block;height:100%;background:var(--sky)}
+.topic-arrow{flex:0 0 auto;color:var(--sky);font-size:1.3rem;font-weight:800;align-self:center}
+
+/* Quiz */
+.view{display:none}
+.view.active{display:block}
+.quiz-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back-btn{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;min-height:44px;font-size:.95rem}
+.quiz-head .qcode{font-family:ui-monospace,Menlo,monospace;color:var(--sky);font-weight:800}
+.quiz-head h2{font-size:1.15rem;margin:0;line-height:1.3}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem;font-weight:700;flex-wrap:wrap}
+.qmeta .score-live{color:var(--sky2)}
+.qtext{font-size:1.18rem;line-height:1.45;font-weight:700;margin:12px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#0d1930;border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px;font-size:1rem;line-height:1.45;min-height:52px}
+.opt .letter{flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:#13294d;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--sky);font-size:.9rem;margin-top:1px}
+.opt:not(:disabled):hover{border-color:var(--sky)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{border-color:var(--green);background:var(--green-bg)}
+.opt.correct .letter{background:var(--green);color:#052e16;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-bg)}
+.opt.wrong .letter{background:var(--red);color:#450a0a;border-color:var(--red)}
+.opt.dim{opacity:.55}
+.feedback{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-bg);border-color:var(--green)}
+.feedback.bad{background:var(--red-bg);border-color:#b91c1c}
+.feedback .verdict{font-weight:800;font-size:1.02rem;margin:0 0 4px}
+.feedback.ok .verdict{color:#4ade80}
+.feedback.bad .verdict{color:#fca5a5}
+.feedback p{margin:0;color:var(--text);font-size:.97rem}
+.next-row{margin-top:16px;display:flex;justify-content:flex-end}
+.primary-btn{background:var(--sky);color:#082f49;border:none;border-radius:12px;padding:13px 22px;font-weight:800;font-size:1rem;min-height:48px}
+.primary-btn:hover{background:var(--sky2)}
+.ghost-btn{background:transparent;color:var(--sky2);border:1px solid var(--line2);border-radius:12px;padding:12px 20px;font-weight:700;font-size:1rem;min-height:48px}
+
+/* Result */
+.result-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center}
+.result-score{font-size:3.2rem;font-weight:900;line-height:1;color:var(--sky)}
+.result-score small{font-size:1.3rem;color:var(--muted)}
+.result-msg{font-size:1.2rem;font-weight:800;margin:12px 0 6px}
+.result-detail{color:var(--muted);margin:0 auto;max-width:52ch}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.stars{font-size:1.4rem;letter-spacing:.2em;color:var(--amber);margin-top:6px;min-height:1.4em}
+
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted2);font-size:.88rem;text-align:center}
+.howto{background:rgba(56,189,248,.06);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.howto strong{color:var(--text)}
+@media(max-width:420px){.hero h1{font-size:1.7rem}.qtext{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MENU VIEW -->
+  <section id="view-menu" class="view active">
+    <div class="hero">
+      <span class="kicker">CCNA 2027 · 200-301 v1.1</span>
+      <h1>Exámenes de práctica<br><span>Dominio 1.0</span></h1>
+      <p>Network Infrastructure and Connectivity. Diez exámenes cortos, uno por video de la serie: tocas una respuesta y al instante sabes si acertaste y por qué.</p>
+      <div class="meta">
+        <span class="chip">10 temas</span>
+        <span class="chip">90 preguntas</span>
+        <span class="chip">9 por examen</span>
+        <span class="chip">Retroalimentación inmediata</span>
+      </div>
+    </div>
+
+    <div class="total-card" aria-label="Progreso total">
+      <div class="total-top"><strong>Tu progreso en el Dominio 1</strong><span id="total-label">0 de 10 temas completados</span></div>
+      <div class="bar"><i id="total-bar"></i></div>
+      <div class="total-nums">
+        <span>Aciertos: <b id="total-hits">0 / 90</b></span>
+        <span>Avance: <b id="total-pct">0%</b></span>
+      </div>
+    </div>
+
+    <div class="howto"><strong>Cómo funciona:</strong> entra a un tema, responde pregunta por pregunta y lee la explicación de cada respuesta. Al final ves tu resultado y puedes reintentar. Tu avance se guarda solo mientras tengas abierta esta página.</div>
+
+    <h2 class="section-title">Elige un tema</h2>
+    <p class="section-sub">En el orden de la serie de videos, del 1.1 al 1.7 con wireless en cuatro partes.</p>
+    <div class="grid" id="topic-grid"></div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view" aria-live="polite">
+    <div class="quiz-head">
+      <button class="back-btn" id="btn-back" type="button">← Menú</button>
+      <span class="qcode" id="quiz-code">1.1</span>
+      <h2 id="quiz-title">Tema</h2>
+    </div>
+    <div class="qcard">
+      <div class="qmeta"><span id="q-progress">Pregunta 1 de 9</span><span class="score-live" id="q-score">Aciertos: 0</span></div>
+      <div class="bar" style="margin-top:10px"><i id="q-bar"></i></div>
+      <p class="qtext" id="q-text"></p>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback">
+        <p class="verdict" id="q-verdict"></p>
+        <p id="q-exp"></p>
+      </div>
+      <div class="next-row"><button class="primary-btn" id="btn-next" type="button" style="display:none">Siguiente →</button></div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="view-result" class="view">
+    <div class="result-card">
+      <div style="color:var(--sky);font-weight:800;letter-spacing:.1em;font-size:.85rem" id="result-code">TEMA 1.1</div>
+      <div class="stars" id="result-stars" aria-hidden="true"></div>
+      <div class="result-score"><span id="result-score">0</span><small> / 9</small></div>
+      <p class="result-msg" id="result-msg"></p>
+      <p class="result-detail" id="result-detail"></p>
+      <div class="result-actions">
+        <button class="primary-btn" id="btn-retry" type="button">↻ Reintentar tema</button>
+        <button class="ghost-btn" id="btn-menu2" type="button">Volver al menú</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Serie CCNA 2027 de Fernando · Material de práctica, no es el examen oficial de Cisco.</footer>
+</div>
+
+<script>
+var TOPICS=[
+{id:"1.1",title:"Interfaces y cables",sub:"Colisiones, errores, dúplex, distancia y pinout",qs:[
+{q:"Una interfaz muestra muchas colisiones tardías (late collisions). ¿Causa más probable?",o:["El cable supera los 100 metros","Dúplex desajustado: un extremo en full y el otro en half","IP duplicada","Pinout directo"],c:1,e:"Las colisiones tardías son el síntoma clásico del dúplex mal negociado: un extremo transmite siempre (full) y el otro espera turno (half)."},
+{q:"Los contadores de CRC suben sin parar. ¿Qué revisas primero?",o:["OSPF","El gateway","El cable, el conector o interferencia electromagnética","La tabla ARP"],c:2,e:"Cada CRC es una trama dañada: cable dañado, conector flojo, EMI o exceso de distancia. Cambia el cable antes de tocar la configuración."},
+{q:"Un extremo se fijó a full-duplex manual y el otro quedó en automático. ¿Qué pasa en el automático?",o:["Negocia full sin problema","Cae a half-duplex por seguridad","Se apaga la interfaz","Negocia 10 Mbps"],c:1,e:"Si fijas un extremo a mano, fija también el otro; el automático, al no negociar, cae a half: receta para colisiones."},
+{q:"¿Distancia máxima de un segmento de par trenzado Ethernet?",o:["50 m","100 m","185 m","500 m"],c:1,e:"Límite sagrado: 100 metros por segmento; pasarse degrada la señal y genera errores intermitentes."},
+{q:"En fibra, una recepción de señal muy baja suele indicar…",o:["Dúplex desajustado","Conectores sucios, dobleces o empalmes mal hechos","Problema de DNS","Colisiones tardías"],c:1,e:"En fibra importan los niveles de señal: poca luz = conectores sucios, dobleces o empalmes. No mezcles monomodo con equipos multimodo."},
+{q:"¿Qué cable se usaba entre dos switches (equipos iguales)?",o:["Directo","Cruzado (crossover)","De consola","Coaxial"],c:1,e:"Directo para equipos distintos (PC–switch), cruzado para iguales. Hoy Auto-MDIX se adapta solo, pero el examen aún lo pregunta."},
+{q:"Una trama 'runt' es…",o:["Más grande que el MTU","Más pequeña que el mínimo permitido","Con CRC correcto","De broadcast"],c:1,e:"Runt = menor al mínimo, hija de colisión o tarjeta dañada. Su opuesta, la 'giant', delata un MTU mal configurado."},
+{q:"¿Qué comando muestra el conteo de errores (CRC, runts, giants)?",o:["show ip route","show interfaces counters errors","show vlan brief","show running-config"],c:1,e:"'show interfaces counters errors' resume los errores por interfaz; 'show interfaces' los muestra en detalle."},
+{q:"Sobre fibra monomodo y multimodo:",o:["La multimodo llega más lejos","Ambas llegan a 100 m","La monomodo llega mucho más lejos","La fibra no tiene límite"],c:2,e:"La fibra llega a kilómetros y la monomodo va muchísimo más lejos que la multimodo."}
+]},
+{id:"1.2",title:"Hipervisores, VM y contenedores",sub:"Virtualización: quién reparte, quién aísla, quién agiliza",qs:[
+{q:"¿Función del hipervisor?",o:["Cifrar el tráfico","Repartir el hardware físico (CPU, RAM, disco) entre varias VM","Hacer NAT","Asignar DHCP"],c:1,e:"Es el software sobre el servidor físico que reparte sus recursos entre las VM, como el administrador de un edificio."},
+{q:"Un hipervisor tipo 1…",o:["Corre como programa sobre Windows","Corre directo sobre el hardware (bare metal)","Solo funciona en laptops","No permite varias VM"],c:1,e:"Tipo 1 = bare metal, centros de datos (ej. ESXi). Tipo 2 = sobre un SO, ideal para laboratorios caseros."},
+{q:"Cada máquina virtual trae…",o:["Solo la app y librerías","Su propio sistema operativo invitado completo, con su kernel","Solo un archivo de config","Acceso sin aislamiento al host"],c:1,e:"La VM es una computadora completa dentro de otra, totalmente aislada del vecino."},
+{q:"La gran diferencia del contenedor:",o:["Trae dos SO","Comparte el kernel del sistema anfitrión","Necesita más memoria que una VM","Tarda minutos en arrancar"],c:1,e:"Empaca solo la app y sus librerías: pesa megas, arranca en segundos y da mucha más densidad."},
+{q:"Necesitas aislamiento fuerte y un SO distinto al del host. ¿Qué eliges?",o:["Contenedor","Máquina virtual","Switch virtual","Nube pública"],c:1,e:"Aislamiento o SO distintos = VM. Velocidad y densidad = contenedor. En la práctica conviven: contenedores dentro de VM."},
+{q:"¿Qué conecta las VM entre sí y con la tarjeta física dentro del host?",o:["El servidor DHCP","El switch virtual (vSwitch)","El contenedor","El cable cruzado"],c:1,e:"El vSwitch conecta las VM entre sí y hacia la NIC física; ahí también se configuran VLAN y políticas."},
+{q:"¿Por qué un contenedor arranca en segundos?",o:["No carga un sistema operativo completo","Usa fibra óptica","No usa memoria","No tiene hipervisor"],c:0,e:"Al compartir el kernel del host, solo levanta la aplicación con sus librerías."},
+{q:"Un hipervisor tipo 2 es ideal para…",o:["Producción crítica","Practicar y hacer laboratorios en tu computadora","Reemplazar switches","Correr contenedores sin host"],c:1,e:"Corre como un programa más sobre tu SO: perfecto para practicar."},
+{q:"Escenario: escalar rápido y aprovechar cada mega de RAM. ¿Mejor opción?",o:["VM con SO completo","Contenedores","Un servidor físico por app","Hipervisores tipo 2"],c:1,e:"Escalar rápido y densidad = contenedores."}
+]},
+{id:"1.3",title:"IPv4 y subnetting",sub:"Direcciones públicas y privadas, y el arte de subdividir",qs:[
+{q:"De una /24 prestas 2 bits. ¿Subredes y hosts útiles por subred?",o:["2 de 126","4 de 62","4 de 64","8 de 30"],c:1,e:"2 bits = 4 subredes /26; cada una: 64 direcciones − red − broadcast = 62 hosts."},
+{q:"En 192.168.1.0/26, ¿broadcast de la segunda subred?",o:[".63",".127",".191",".255"],c:1,e:"Saltos de 64: .0, .64, .128, .192. La segunda subred es .64 y su broadcast es .127."},
+{q:"Un host tiene 192.168.1.64/26. ¿El problema?",o:["Es broadcast","Es la dirección de red de su subred y no se asigna a hosts","Está duplicada","Es pública"],c:1,e:"Con /26, .64 es dirección de red. Ni red ni broadcast se asignan a hosts."},
+{q:"¿Cuál dirección es privada?",o:["8.8.8.8","172.16.5.4","201.1.1.1","172.33.0.1"],c:1,e:"Privadas: 10/8, 172.16/12 (172.16–172.31) y 192.168/16. Ojo: 172.33 ya es pública."},
+{q:"Dos hosts en el mismo switch no se ven: 192.168.1.10/25 y 192.168.1.200/25. ¿Por qué?",o:["Switch apagado","Con /25 están en subredes distintas y se buscan vía gateway",".200 es broadcast","Falta DNS"],c:1,e:"/25 parte en .0–.127 y .128–.255: se creen en redes distintas."},
+{q:"Un host privado sin gateway (o sin NAT en el gateway)…",o:["Navega más lento","No puede salir a Internet","Recibe IP pública solo","El switch le da ruta"],c:1,e:"Las privadas se repiten en cada red y necesitan NAT para salir."},
+{q:"Dos subredes que se enciman (solapan) en el mismo router causan…",o:["Nada","El router no sabe por dónde mandar los paquetes y la ruta puede no instalarse","Doble velocidad","NAT automático"],c:1,e:"El solapamiento rompe el enrutamiento; ante una ruta que no se instala, revisa que no pise a otra interfaz."},
+{q:"Método correcto al analizar una IP con su prefijo:",o:["Adivinar y probar ping","Calcular red, luego broadcast, y entre ambas el rango útil","Buscar el DNS","Revisar solo el último octeto"],c:1,e:"Orden: red → broadcast → rango útil. Sin adivinar."},
+{q:"¿Qué define qué parte de la IP es red y qué parte es host?",o:["El gateway","La máscara de subred","El DNS","La MAC"],c:1,e:"La máscara define la división; una máscara mal puesta hace que dos equipos se crean en redes distintas."}
+]},
+{id:"1.4",title:"IPv6 y EUI-64 modificado",sub:"Prefijo /64, FFFE al centro y el séptimo bit invertido",qs:[
+{q:"¿Prefijo estándar en redes de hosts IPv6?",o:["/48","/56","/64","/128"],c:2,e:"/64: primera mitad red, segunda mitad (64 bits) identifica al host."},
+{q:"Una dirección FE80:: es…",o:["Global unicast","Link-local, solo válida dentro del mismo enlace","Loopback","Multicast"],c:1,e:"FE80::/10 es link-local y nace sola en cada interfaz. Global: 2000::/3; loopback: ::1."},
+{q:"En EUI-64 modificado, ¿qué se inserta al centro de la MAC?",o:["FFFF","FFFE","0000","FE80"],c:1,e:"La MAC (48 bits) se parte a la mitad y se inserta FFFE para completar 64 bits."},
+{q:"¿Qué hace 'modificado' al EUI-64?",o:["Se duplica la MAC","Se invierte el séptimo bit (bit U/L)","La MAC se vuelve aleatoria","Se agrega FE80"],c:1,e:"Si el 7.º bit valía 0 pasa a 1 y viceversa. Es el error más común del examen en este tema."},
+{q:"MAC 00-1A-2B-3C-4D-5E: ¿cómo empieza el identificador EUI-64 modificado?",o:["001A:2BFF:FE…","021A:2BFF:FE…","FE80:001A:2B…","021A:2B3C:4D…"],c:1,e:"Se inserta FFFE (…2BFF:FE3C…) y el primer byte 00 se vuelve 02 al invertir el bit."},
+{q:"Con SLAAC, el host obtiene el prefijo…",o:["De un DHCP obligatorio","Del anuncio del router (RA) y completa su parte de interfaz","Siempre a mano","Del DNS"],c:1,e:"El router anuncia el prefijo y cada host genera su identificador (EUI-64 o aleatorio)."},
+{q:"En IPv6, el gateway se aprende normalmente…",o:["Siempre a mano","Del anuncio del router (RA), usando su link-local","Del DNS","Es siempre ::1"],c:1,e:"Por eso se revisa la dirección link-local del router."},
+{q:"Dos hosts IPv6 no se comunican como vecinos. Primera revisión:",o:["Mismo DNS","Que compartan el mismo prefijo de red","Misma MAC","Direcciones públicas"],c:1,e:"Prefijos distintos = no son vecinos; cada uno intentará salir por el gateway."},
+{q:"IPv6 tiene…",o:["32 bits en decimal","64 bits en binario","128 bits en hexadecimal","256 bits en octal"],c:2,e:"128 bits escritos en hexadecimal, normalmente con prefijo /64."}
+]},
+{id:"1.5a",title:"Wireless: banda y canal",sub:"2.4 contra 5 GHz, canales 1, 6 y 11 y DFS",qs:[
+{q:"¿Canales de 2.4 GHz que no se solapan?",o:["1, 5 y 9","2, 7 y 12","1, 6 y 11","3, 8 y 13"],c:2,e:"Cada canal se encima con sus vecinos; los únicos que no se tocan son 1, 6 y 11."},
+{q:"Comparando bandas:",o:["5 GHz llega más lejos","2.4 GHz atraviesa mejor paredes y llega más lejos, pero es más lenta y ruidosa","2.4 tiene más canales","5 GHz no comparte con radares"],c:1,e:"Cerca y rápido: 5 GHz. Lejos con paredes: 2.4 GHz."},
+{q:"Dos redes vecinas en el MISMO canal:",o:["Se destruyen paquetes","Se escuchan y se turnan: baja la velocidad pero se entienden","Una se apaga","No se afectan"],c:1,e:"Interferencia co-canal: se turnan. Peor es el canal encimado, donde sí se corrompen paquetes."},
+{q:"¿Ancho de canal recomendado en 2.4 GHz?",o:["80 MHz","40 MHz","20 MHz","160 MHz"],c:2,e:"20 MHz es lo seguro en 2.4. En 5 GHz, 40/80 MHz ocupan el espacio de varios canales."},
+{q:"Tu AP en 5 GHz cambia de canal solo a mitad del día:",o:["Está dañado","Está en un canal DFS y detectó un radar: debe ceder el canal","Cambiaron la contraseña","Se acabó el DHCP"],c:1,e:"DFS se comparte con radares; al detectar uno, el AP debe abandonar el canal. No es falla, es la norma."},
+{q:"¿Por qué 2.4 GHz es tan ruidosa?",o:["Solo la usa Wi-Fi","La comparte medio mundo: microondas, Bluetooth, monitores de bebé","Tiene demasiados canales","Su señal es muy potente"],c:1,e:"Es la banda libre que todos usan; mucho ruido de fondo frente a 5 GHz."},
+{q:"En una oficina densa, canales de 80 MHz en 5 GHz pueden ser mala idea porque…",o:["Están prohibidos en interiores","Ocupas el espacio de varios canales y aumentas la contención","Los clientes explotan","Se pierde WPA3"],c:1,e:"Más ancho = más velocidad potencial, pero consumes el espectro de varios canales."},
+{q:"Dos AP cercanos en canales 3 y 4 de 2.4 GHz:",o:["Configuración ideal","Canales encimados: se estorban; deberían usar 1, 6 u 11","Problema de cifrado","Falta firmware"],c:1,e:"3 y 4 se solapan parcialmente: la peor combinación."},
+{q:"Cliente lejos, tras varios muros, solo mensajería básica. ¿Banda?",o:["5 GHz 160 MHz","2.4 GHz","Solo cable","5 GHz DFS"],c:1,e:"Lejos y con paredes, 2.4 GHz rinde mejor por alcance y penetración."}
+]},
+{id:"1.5b",title:"Wireless: características de RF",sub:"dBm, atenuación, SNR, multipath y antenas",qs:[
+{q:"Un cliente recibe −82 dBm:",o:["Excelente","Aceptable para voz","Prácticamente un susurro: ahí empiezan los cortes","Es ruido"],c:2,e:"−30 es fortísimo, −67 es el mínimo para voz/video y −80 ya es casi nada."},
+{q:"La atenuación es…",o:["El cifrado de la señal","La pérdida de fuerza por distancia y obstáculos","La ganancia de antena","El rebote en paredes"],c:1,e:"Vidrio quita poco, ladrillo más, concreto con acero o metal casi todo."},
+{q:"La SNR importa porque…",o:["Mide la velocidad del puerto","No basta señal fuerte: si el ruido también es alto, la comunicación se pierde","Reemplaza a los dBm","Solo aplica a fibra"],c:1,e:"SNR = señal − ruido. Gritar en un estadio: gritas fuerte pero te entienden peor."},
+{q:"Punto muerto a dos pasos de donde todo funciona, en interiores:",o:["Multipath: rebotes desfasados que se cancelan","DNS caído","Canal DFS","Antena omnidireccional"],c:0,e:"Los ecos por caminos distintos pueden cancelarse; mover el equipo medio metro a veces lo resuelve."},
+{q:"Una antena direccional es ideal para…",o:["Cubrir 360°","Un enlace punto a punto entre edificios lejanos","Clientes móviles en un cuarto","Ganancia cero"],c:1,e:"Las antenas no crean energía, la enfocan: omni en círculo (oficinas), direccional como linterna (enlaces)."},
+{q:"La ganancia de una antena se mide en…",o:["dBm","dBi","MHz","SNR"],c:1,e:"Ganancia en dBi; potencia recibida en dBm."},
+{q:"Un cliente lejano a tasa muy baja afecta a toda la red porque…",o:["Consume el DHCP","Consume más tiempo de aire para los mismos datos y enlentece a los demás","Cambia el canal","Baja la SNR del AP a cero"],c:1,e:"Lejos = modulaciones lentas pero robustas; ocupa el aire mucho más tiempo por paquete."},
+{q:"La polarización de las antenas debe…",o:["Ser siempre horizontal","Coincidir entre emisor y receptor","Cambiar cada hora","Ser perpendicular"],c:1,e:"Si no coincide, se pierde gran parte de la señal."},
+{q:"Diagnóstico RF profesional antes de cambiar equipos:",o:["Reiniciar el AP diez veces","Medir dBm y SNR, caminar la zona buscando puntos muertos y revisar materiales","Cambiar la contraseña","Subir a 160 MHz"],c:1,e:"Casi nunca es el equipo: es física."}
+]},
+{id:"1.5c",title:"Wireless: protocolos de seguridad",sub:"De WEP a WPA3: la evolución completa",qs:[
+{q:"¿Qué protocolo Wi-Fi está completamente roto y nunca debe usarse?",o:["WPA2","WPA3","WEP","WPA2-Enterprise"],c:2,e:"WEP se rompe en minutos con herramientas públicas; si aparece como opción, siempre es la incorrecta."},
+{q:"WPA original utilizaba como cifrado…",o:["AES con CCMP","TKIP, parche temporal sobre el hardware de WEP","SAE","Ninguno, era abierta"],c:1,e:"WPA+TKIP fue transición: claves que rotan por paquete. Hoy también está retirado; TKIP = legado."},
+{q:"WPA2 utiliza como cifrado estándar…",o:["RC4 con TKIP","AES con CCMP","DES","SAE"],c:1,e:"WPA2 = AES + CCMP, fuerte y rápido por hardware; fue el estándar serio durante años."},
+{q:"¿Por qué las empresas prefieren Enterprise con RADIUS sobre PSK?",o:["La PSK es más lenta","Cada usuario tiene credenciales propias: al dar de baja a una persona, nadie más conserva acceso","Enterprise no usa contraseña","PSK no funciona en 5 GHz"],c:1,e:"La PSK es la misma para todos; quien se va se la lleva en su teléfono. Con 802.1X/RADIUS la baja es individual."},
+{q:"¿Qué mecanismo introduce WPA3 para reemplazar el handshake de WPA2?",o:["TKIP renovado","SAE, que protege contra ataques de diccionario offline","WEP con claves largas","Portal cautivo"],c:1,e:"Con SAE la contraseña nunca viaja y no se puede atacar offline. WPA3 además exige PMF."},
+{q:"¿Qué protege PMF en WPA3?",o:["El tráfico entre clientes","Evita que un atacante desconecte clientes falsificando órdenes del AP","La asignación DHCP","El canal DFS"],c:1,e:"Las tramas de administración van protegidas: ya no se puede falsificar una orden de desconexión (deauth)."},
+{q:"El modo de transición WPA2/WPA3…",o:["Es el destino final recomendado","Sirve para migrar, pero un atacante puede forzar bajar a WPA2 y atacar ahí","Elimina la contraseña","Duplica la velocidad"],c:1,e:"Transición = migración, no destino: mientras conviva WPA2 existe la ruta de downgrade."},
+{q:"WPA2-Personal también se conoce como…",o:["802.1X","PSK (clave precompartida)","SAE","RADIUS"],c:1,e:"Personal = PSK compartida. Enterprise = 802.1X con credenciales individuales y RADIUS."},
+{q:"Regla final de seguridad Wi-Fi:",o:["WEP basta con clave larga","WPA3 si se puede, WPA2-AES como mínimo, jamás WEP/TKIP","Red abierta corporativa es aceptable","TKIP es el mínimo hoy"],c:1,e:"WPA3 siempre que se pueda; WPA2-AES como piso; WEP/TKIP nunca."}
+]},
+{id:"1.5d",title:"Wireless: causas de interferencia",sub:"Microondas, vecinos y enemigos invisibles",qs:[
+{q:"Las videollamadas se cortan justo a la hora del almuerzo. ¿Sospechoso número uno?",o:["El DHCP","El horno de microondas, que emite en 2.4 GHz","El switch de piso","La fibra del proveedor"],c:1,e:"El microondas trabaja en 2.4 GHz y emite un ruido brutal mientras calienta. Interferencia con horario = interferente con horario."},
+{q:"¿Cuál NO suele interferir en 2.4 GHz?",o:["Bluetooth","Monitores de bebé","Teléfonos inalámbricos y cámaras 2.4 GHz","Un cable Ethernet categoría 6"],c:3,e:"La banda 2.4 la comparte medio mundo inalámbrico; un cable Ethernet no emite RF que interfiera."},
+{q:"Redes vecinas en canal encimado vs en el mismo canal:",o:["Es lo mismo","En el mismo canal se turnan; en canal encimado ni se entienden ni se turnan y se corrompen paquetes","El encimado es mejor","El mismo canal destruye paquetes"],c:1,e:"Co-canal: se turnan (solo baja velocidad). Adyacente: ruido sin entenderse. Por eso 1, 6 y 11 son sagrados."},
+{q:"¿Qué herramienta ve interferentes que NO son Wi-Fi?",o:["Un escáner de redes Wi-Fi","El analizador de espectro","El comando ping","El administrador DHCP"],c:1,e:"El software Wi-Fi solo ve redes Wi-Fi; el analizador de espectro ve toda la energía de radio."},
+{q:"¿La 'salida elegante' cuando 2.4 GHz está saturada?",o:["Subir potencia al máximo","Migrar clientes a 5 GHz, con más canales y menos interferentes","Cambiar a WEP","Usar 40 MHz en 2.4"],c:1,e:"En 5 GHz hay más canales limpios y menos vecinos; reserva 2.4 para lo lejano o simple."},
+{q:"¿Qué elementos físicos crean zonas muertas e interferencia por rebotes?",o:["Sillas de madera","Racks metálicos, espejos grandes, peceras y tuberías","Alfombras","Plantas"],c:1,e:"El metal refleja y absorbe señal; a veces la solución es mover el AP dos metros."},
+{q:"La interferencia sube el 'piso de ruido'. ¿Efecto en tu enlace?",o:["Mejora la SNR","Baja la SNR: tu señal compite contra más ruido","Cambia tu IP","Apaga el AP"],c:1,e:"Con ruido alto, la SNR cae y el enlace se degrada aunque tu señal sea la misma."},
+{q:"Primer paso del método para cazar interferencia:",o:["Comprar un AP nuevo","Buscar el patrón: ¿a qué horas y en qué banda/canal ocurre?","Cambiar contraseñas","Reiniciar el router"],c:1,e:"Patrón de horario → banda y canal → sospechosos cercanos → confirmar con espectro."},
+{q:"Un inhibidor o cámara escondida en 2.4 GHz se detecta mejor con…",o:["ipconfig","Análisis de espectro en la zona","Cambiar el DNS","Ping al gateway"],c:1,e:"Esos interferentes no aparecen como redes Wi-Fi; solo el espectro muestra su energía."}
+]},
+{id:"1.6",title:"Conectividad de clientes",sub:"Windows, macOS y Linux: IP, gateway, Internet, DNS",qs:[
+{q:"Un equipo muestra la IP 169.254.10.5. ¿Qué significa?",o:["IP pública válida","No encontró servidor DHCP y se autoasignó una APIPA","Es el gateway","Es IP de servidor"],c:1,e:"169.254.x.x = APIPA: no obtuvo concesión DHCP y se dio una dirección de emergencia."},
+{q:"En Windows, ¿qué comando muestra IP, máscara, gateway y DNS?",o:["ifconfig","ip addr","ipconfig /all","netstat -r"],c:2,e:"Windows: ipconfig /all. Linux: ip addr. macOS: ifconfig o Ajustes de red."},
+{q:"Haces ping a tu gateway y falla. ¿Conclusión?",o:["Es el DNS","El problema es local: enlace, VLAN, cable o asociación inalámbrica","Internet caído en todo el país","Falta renovar Windows"],c:1,e:"Si no llegas a tu puerta de salida, el problema es local; cada ping descarta una capa."},
+{q:"Llegas por ping a 8.8.8.8 pero NO a google.com. ¿Quién es el enfermo?",o:["El cable","La VLAN","El DNS","El gateway"],c:2,e:"IP bien + nombres mal = DNS. Esta separación resuelve la mitad de los tickets."},
+{q:"Un cliente Wi-Fi tiene guardada la contraseña vieja:",o:["Se conecta más lento","Se comporta como si la red estuviera caída","Recibe una APIPA pública","Se conecta a otra red solo"],c:1,e:"Revisa SSID correcto, seguridad coincidente (WPA2/WPA3) y contraseña actual."},
+{q:"En Windows, liberar y renovar la concesión DHCP:",o:["ipconfig /flushdns y /registerdns","ipconfig /release y ipconfig /renew","ping /release","netsh dhcp reset"],c:1,e:"Si al renovar recibe otra IP y todo revive, era una concesión vieja o un conflicto."},
+{q:"Orden correcto del método de diagnóstico:",o:["DNS → Internet → gateway → IP","IP válida → gateway → Internet por número → nombre por DNS","Internet → IP → DNS → gateway","Gateway → DNS → IP → Internet"],c:1,e:"Orden sagrado, sin saltos: IP, gateway, Internet por IP, nombres por DNS."},
+{q:"En Linux, ¿qué comando moderno muestra las direcciones de las interfaces?",o:["ipconfig /all","ip addr","winipcfg","ifconfig /release"],c:1,e:"Linux usa 'ip addr' (y el clásico ifconfig); macOS también ifconfig; Windows, ipconfig."},
+{q:"Antes de probar Internet en un cliente que 'no navega', lo primero es verificar…",o:["El navegador actualizado","Que tenga configuración IP válida (IP, máscara, gateway y DNS)","El nombre del SSID","El firmware del AP"],c:1,e:"Paso 1 siempre: configuración IP; una APIPA o un gateway ausente lo explican casi todo."}
+]},
+{id:"1.7",title:"DHCPv4: cliente, servidor y relay",sub:"DORA, pools, exclusiones e ip helper-address en IOS",qs:[
+{q:"¿Qué significan las siglas DORA?",o:["Discover, Offer, Request, Acknowledge","Data, Offer, Reply, Accept","Discover, Order, Register, Assign","Dial, Offer, Request, Answer"],c:0,e:"El cliente descubre, el servidor ofrece, el cliente pide y el servidor confirma. Todo arranca en broadcast porque el cliente aún no tiene IP."},
+{q:"Antes de crear el pool DHCP, ¿qué proteges para las IP fijas?",o:["El DNS del proveedor","Las direcciones excluidas (ip dhcp excluded-address)","El relay en todas las interfaces","La ruta por defecto"],c:1,e:"Sin exclusiones, el servidor puede repartir la IP del gateway o de una impresora a un visitante."},
+{q:"¿Qué muestra 'show ip dhcp binding'?",o:["Los pools","La lista de concesiones activas: quién tiene qué IP","Los mensajes DORA en vivo","Las excluidas"],c:1,e:"La IP se renta (lease), no se regala; el cliente renueva a mitad del plazo."},
+{q:"¿Cómo obtiene una interfaz del router su IP por DHCP (rol cliente)?",o:["ip address dhcp","ip dhcp client enable","dhcp auto","ip address negotiate dhcp"],c:0,e:"'ip address dhcp': el router pide su dirección como cualquier PC; típico en el enlace al ISP."},
+{q:"¿Por qué los clientes no escuchan al servidor DHCP de otra red?",o:["Porque usa UDP","Porque el Discover es broadcast y los routers no reenvían broadcasts","Porque el pool está lleno","Porque DORA usa multicast"],c:1,e:"El broadcast no cruza routers: por eso existe el rol relay."},
+{q:"¿Qué comando convierte al router en relay DHCP?",o:["ip dhcp relay 10.1.1.10","ip helper-address 10.1.1.10","ip forward dhcp","service dhcp relay"],c:1,e:"El router escucha el broadcast, lo convierte en mensaje dirigido al servidor y devuelve la respuesta."},
+{q:"¿Dónde se configura 'ip helper-address'?",o:["En el servidor DHCP","En la interfaz del router que da cara a los clientes de esa subred","En cada PC","En la WAN del ISP"],c:1,e:"Se pone donde nacen los broadcasts de los clientes: su gateway."},
+{q:"¿Qué entrega un pool DHCP de IOS además de la IP?",o:["Solo la IP","Máscara (por la red), gateway (default-router) y DNS","IP y MAC del servidor","IP y hostname"],c:1,e:"El pool define la red y entrega default-router y dns-server."},
+{q:"Escenario: clientes sin IP y el servidor DHCP está en otra subred. ¿Tu respuesta?",o:["Un pool en cada switch","Configurar ip helper-address (relay) en la interfaz de los clientes","Activar APIPA","Cambiar a IPv6"],c:1,e:"Servidor en otra subred + clientes sin IP = falta el relay."}
+]}
+];
+
+var state={best:{},done:{},cur:-1,idx:0,score:0,answered:false};
+var LETTERS=["A","B","C","D"];
+function $(id){return document.getElementById(id)}
+function show(view){
+  ["view-menu","view-quiz","view-result"].forEach(function(v){$(v).classList.remove("active")});
+  $(view).classList.add("active");
+  window.scrollTo(0,0);
+}
+function renderMenu(){
+  var grid=$("topic-grid");grid.innerHTML="";
+  var totalHits=0,doneCount=0;
+  TOPICS.forEach(function(t,i){
+    var best=state.best[i];var done=state.done[i];
+    if(typeof best==="number")totalHits+=best;
+    if(done)doneCount++;
+    var btn=document.createElement("button");btn.type="button";btn.className="topic-card";
+    var status;
+    if(done&&typeof best==="number"){
+      status='<span class="badge done">✓ Completado · '+best+'/9</span><span class="mini-bar"><i style="width:'+Math.round(best/9*100)+'%"></i></span>';
+    }else{
+      status='<span class="badge">Sin empezar · 9 preguntas</span>';
+    }
+    btn.innerHTML='<span class="topic-num">'+t.id+'</span><span class="topic-body"><h3>'+t.title+'</h3><p>'+t.sub+'</p><span class="topic-status">'+status+'</span></span><span class="topic-arrow">›</span>';
+    btn.addEventListener("click",function(){startQuiz(i)});
+    grid.appendChild(btn);
+  });
+  $("total-hits").textContent=totalHits+" / 90";
+  $("total-pct").textContent=Math.round(totalHits/90*100)+"%";
+  $("total-bar").style.width=(totalHits/90*100)+"%";
+  $("total-label").textContent=doneCount+" de 10 temas completados";
+}
+function startQuiz(i){
+  state.cur=i;state.idx=0;state.score=0;state.answered=false;
+  var t=TOPICS[i];
+  $("quiz-code").textContent=t.id;
+  $("quiz-title").textContent=t.title;
+  show("view-quiz");
+  renderQuestion();
+}
+function renderQuestion(){
+  var t=TOPICS[state.cur];var item=t.qs[state.idx];
+  state.answered=false;
+  $("q-progress").textContent="Pregunta "+(state.idx+1)+" de 9";
+  $("q-score").textContent="Aciertos: "+state.score;
+  $("q-bar").style.width=((state.idx)/9*100)+"%";
+  $("q-text").textContent=item.q;
+  var box=$("q-opts");box.innerHTML="";
+  item.o.forEach(function(opt,oi){
+    var b=document.createElement("button");b.type="button";b.className="opt";
+    b.innerHTML='<span class="letter">'+LETTERS[oi]+'</span><span>'+opt+'</span>';
+    b.addEventListener("click",function(){answer(oi)});
+    box.appendChild(b);
+  });
+  $("q-feedback").className="feedback";
+  $("btn-next").style.display="none";
+}
+function answer(oi){
+  if(state.answered)return;
+  state.answered=true;
+  var t=TOPICS[state.cur];var item=t.qs[state.idx];
+  var ok=(oi===item.c);
+  if(ok)state.score++;
+  var btns=$("q-opts").children;
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled=true;
+    if(k===item.c)btns[k].classList.add("correct");
+    else if(k===oi)btns[k].classList.add("wrong");
+    else btns[k].classList.add("dim");
+  }
+  var fb=$("q-feedback");fb.classList.add("show");fb.classList.add(ok?"ok":"bad");
+  $("q-verdict").textContent=ok?"✓ ¡Correcto!":"✗ Incorrecto — la correcta es "+LETTERS[item.c];
+  $("q-exp").textContent=item.e;
+  $("q-score").textContent="Aciertos: "+state.score;
+  $("q-bar").style.width=((state.idx+1)/9*100)+"%";
+  var nb=$("btn-next");
+  nb.textContent=(state.idx===8)?"Ver resultado →":"Siguiente →";
+  nb.style.display="inline-block";
+  nb.focus();
+}
+function nextQuestion(){
+  if(state.idx<8){state.idx++;renderQuestion();}
+  else{finishQuiz();}
+}
+function finishQuiz(){
+  var i=state.cur;var s=state.score;
+  if(typeof state.best[i]!=="number"||s>state.best[i])state.best[i]=s;
+  state.done[i]=true;
+  var t=TOPICS[i];
+  $("result-code").textContent="TEMA "+t.id+" · "+t.title.toUpperCase();
+  $("result-score").textContent=s;
+  var msg,detail,stars;
+  if(s===9){msg="🏆 ¡Dominio total!";detail="Sacaste 9 de 9 en "+t.title+". Este tema ya es tuyo: pasa al siguiente.";stars="★★★";}
+  else if(s>=7){msg="¡Muy bien! Casi perfecto.";detail="Con "+s+" de 9 ya dominas "+t.title+". Repasa las explicaciones de las que fallaste y quedas listo.";stars="★★☆";}
+  else if(s>=5){msg="Vas bien, pero toca repasar.";detail="Con "+s+" de 9, repasa este tema con el video de la serie y vuelve a intentarlo: las explicaciones de cada pregunta son tu guía.";stars="★☆☆";}
+  else{msg="A volver a ver el video.";detail="Con "+s+" de 9, lo mejor es volver a ver el video de "+t.title+" de la serie CCNA 2027 y reintentar el examen con calma.";stars="☆☆☆";}
+  $("result-stars").textContent=stars;
+  $("result-msg").textContent=msg;
+  $("result-detail").textContent=detail;
+  show("view-result");
+}
+$("btn-next").addEventListener("click",nextQuestion);
+$("btn-back").addEventListener("click",function(){renderMenu();show("view-menu")});
+$("btn-menu2").addEventListener("click",function(){renderMenu();show("view-menu")});
+$("btn-retry").addEventListener("click",function(){startQuiz(state.cur)});
+renderMenu();
+</script>
+</body>
+</html>

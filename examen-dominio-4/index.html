@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>CCNA 2027 · Exámenes interactivos — Dominio 4.0</title>
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0e1830; --card:#111c33; --card2:#152442; --line:#1e3a5f; --line2:#2a4d7a;
+  --sky:#38bdf8; --sky2:#7dd3fc; --text:#e8f1fc; --muted:#9db4d0; --muted2:#6f87a8;
+  --green:#22c55e; --green-bg:rgba(34,197,94,.14); --red:#f87171; --red-bg:rgba(239,68,68,.14);
+  --amber:#fbbf24;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:36px 36px;z-index:0}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:20px 16px 40px}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* Hero */
+.hero{padding:10px 2px 18px}
+.hero .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);border:1px solid var(--line2);background:rgba(56,189,248,.08);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:2rem;line-height:1.12;margin:14px 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--sky)}
+.hero p{color:var(--muted);margin:0;max-width:62ch;font-size:1rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:.85rem;color:var(--sky2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:600}
+
+/* Total progress */
+.total-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;margin:6px 0 20px}
+.total-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.total-top strong{font-size:1rem}
+.total-top span{color:var(--muted);font-size:.92rem}
+.bar{height:12px;background:#0a1526;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#0284c7,var(--sky));border-radius:999px;transition:width .4s ease}
+.total-nums{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.92rem}
+.total-nums b{color:var(--text)}
+
+/* Topic grid */
+.section-title{font-size:1.15rem;margin:22px 0 4px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.topic-card{text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text);display:flex;gap:14px;align-items:flex-start;min-height:44px;transition:border-color .15s,background .15s}
+.topic-card:hover{border-color:var(--sky);background:var(--card2)}
+.topic-num{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:#0a1a33;border:1px solid var(--line2);color:var(--sky);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.topic-body{flex:1;min-width:0}
+.topic-body h3{margin:0 0 3px;font-size:1.02rem;line-height:1.3}
+.topic-body p{margin:0;color:var(--muted);font-size:.9rem}
+.topic-status{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700}
+.badge{border-radius:999px;padding:4px 10px;font-size:.78rem;border:1px solid var(--line2);color:var(--muted)}
+.badge.done{color:#052e16;background:var(--green);border-color:var(--green)}
+.badge.part{color:#082f49;background:var(--sky);border-color:var(--sky)}
+.mini-bar{flex:1;height:7px;background:#0a1526;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.mini-bar>i{display:block;height:100%;background:var(--sky)}
+.topic-arrow{flex:0 0 auto;color:var(--sky);font-size:1.3rem;font-weight:800;align-self:center}
+
+/* Quiz */
+.view{display:none}
+.view.active{display:block}
+.quiz-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back-btn{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;min-height:44px;font-size:.95rem}
+.quiz-head .qcode{font-family:ui-monospace,Menlo,monospace;color:var(--sky);font-weight:800}
+.quiz-head h2{font-size:1.15rem;margin:0;line-height:1.3}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem;font-weight:700;flex-wrap:wrap}
+.qmeta .score-live{color:var(--sky2)}
+.qtext{font-size:1.18rem;line-height:1.45;font-weight:700;margin:12px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#0d1930;border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px;font-size:1rem;line-height:1.45;min-height:52px}
+.opt .letter{flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:#13294d;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--sky);font-size:.9rem;margin-top:1px}
+.opt:not(:disabled):hover{border-color:var(--sky)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{border-color:var(--green);background:var(--green-bg)}
+.opt.correct .letter{background:var(--green);color:#052e16;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-bg)}
+.opt.wrong .letter{background:var(--red);color:#450a0a;border-color:var(--red)}
+.opt.dim{opacity:.55}
+.feedback{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-bg);border-color:var(--green)}
+.feedback.bad{background:var(--red-bg);border-color:#b91c1c}
+.feedback .verdict{font-weight:800;font-size:1.02rem;margin:0 0 4px}
+.feedback.ok .verdict{color:#4ade80}
+.feedback.bad .verdict{color:#fca5a5}
+.feedback p{margin:0;color:var(--text);font-size:.97rem}
+.next-row{margin-top:16px;display:flex;justify-content:flex-end}
+.primary-btn{background:var(--sky);color:#082f49;border:none;border-radius:12px;padding:13px 22px;font-weight:800;font-size:1rem;min-height:48px}
+.primary-btn:hover{background:var(--sky2)}
+.ghost-btn{background:transparent;color:var(--sky2);border:1px solid var(--line2);border-radius:12px;padding:12px 20px;font-weight:700;font-size:1rem;min-height:48px}
+
+/* Result */
+.result-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center}
+.result-score{font-size:3.2rem;font-weight:900;line-height:1;color:var(--sky)}
+.result-score small{font-size:1.3rem;color:var(--muted)}
+.result-msg{font-size:1.2rem;font-weight:800;margin:12px 0 6px}
+.result-detail{color:var(--muted);margin:0 auto;max-width:52ch}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.stars{font-size:1.4rem;letter-spacing:.2em;color:var(--amber);margin-top:6px;min-height:1.4em}
+
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted2);font-size:.88rem;text-align:center}
+.howto{background:rgba(56,189,248,.06);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.howto strong{color:var(--text)}
+@media(max-width:420px){.hero h1{font-size:1.7rem}.qtext{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MENU VIEW -->
+  <section id="view-menu" class="view active">
+    <div class="hero">
+      <span class="kicker">CCNA 2027 · 200-301 v1.1</span>
+      <h1>Exámenes de práctica<br><span>Dominio 4.0</span></h1>
+      <p>Network Services and Security. Once exámenes cortos, uno por tema de la serie: AAA, NAT, DNS, IPsec, ACL y la seguridad de capa 2. Tocas una respuesta y al instante sabes si acertaste y por qué.</p>
+      <div class="meta">
+        <span class="chip">11 temas</span>
+        <span class="chip">99 preguntas</span>
+        <span class="chip">9 por examen</span>
+        <span class="chip">Retroalimentación inmediata</span>
+      </div>
+    </div>
+
+    <div class="total-card" aria-label="Progreso total">
+      <div class="total-top"><strong>Tu progreso en el Dominio 4</strong><span id="total-label">0 de 11 temas completados</span></div>
+      <div class="bar"><i id="total-bar"></i></div>
+      <div class="total-nums">
+        <span>Aciertos: <b id="total-hits">0 / 99</b></span>
+        <span>Avance: <b id="total-pct">0%</b></span>
+      </div>
+    </div>
+
+    <div class="howto"><strong>Cómo funciona:</strong> entra a un tema, responde pregunta por pregunta y lee la explicación de cada respuesta. Al final ves tu resultado y puedes reintentar. Tu avance se guarda solo mientras tengas abierta esta página.</div>
+
+    <h2 class="section-title">Elige un tema</h2>
+    <p class="section-sub">En el orden de la serie de videos: del 4.1 al 4.6, y el 4.7 de seguridad L2 en cinco partes (snooping, DAI, storm control, RA guard y port security).</p>
+    <div class="grid" id="topic-grid"></div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view" aria-live="polite">
+    <div class="quiz-head">
+      <button class="back-btn" id="btn-back" type="button">← Menú</button>
+      <span class="qcode" id="quiz-code">1.1</span>
+      <h2 id="quiz-title">Tema</h2>
+    </div>
+    <div class="qcard">
+      <div class="qmeta"><span id="q-progress">Pregunta 1 de 9</span><span class="score-live" id="q-score">Aciertos: 0</span></div>
+      <div class="bar" style="margin-top:10px"><i id="q-bar"></i></div>
+      <p class="qtext" id="q-text"></p>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback">
+        <p class="verdict" id="q-verdict"></p>
+        <p id="q-exp"></p>
+      </div>
+      <div class="next-row"><button class="primary-btn" id="btn-next" type="button" style="display:none">Siguiente →</button></div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="view-result" class="view">
+    <div class="result-card">
+      <div style="color:var(--sky);font-weight:800;letter-spacing:.1em;font-size:.85rem" id="result-code">TEMA 1.1</div>
+      <div class="stars" id="result-stars" aria-hidden="true"></div>
+      <div class="result-score"><span id="result-score">0</span><small> / 9</small></div>
+      <p class="result-msg" id="result-msg"></p>
+      <p class="result-detail" id="result-detail"></p>
+      <div class="result-actions">
+        <button class="primary-btn" id="btn-retry" type="button">↻ Reintentar tema</button>
+        <button class="ghost-btn" id="btn-menu2" type="button">Volver al menú</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Serie CCNA 2027 de Fernando · Material de práctica, no es el examen oficial de Cisco.</footer>
+</div>
+
+<script>
+var TOPICS=[{"id": "4.1", "qs": [{"c": 0, "e": "AAA responde tres preguntas: ¿quién eres?, ¿qué puedes hacer? y ¿qué hiciste? (registro).", "o": ["Autenticación, Autorización y Contabilización (Accounting)", "Acceso, Administración y Auditoría", "Autenticación, Acceso y Almacenamiento", "Ancho de banda, Acceso y Aplicación"], "q": "¿Qué significan las tres A de AAA?"}, {"c": 0, "e": "TACACS+: TCP 49, cifrado completo y control granular por comando. RADIUS: UDP, pensado para acceso de usuarios a la red.", "o": ["TACACS+ cifra todo el cuerpo del paquete y separa las tres funciones; RADIUS cifra solo la contraseña y combina autenticación con autorización", "RADIUS es de Cisco y TACACS+ es abierto", "TACACS+ usa UDP y RADIUS usa TCP", "Son idénticos, cambia el nombre"], "q": "Diferencia principal entre TACACS+ y RADIUS:"}, {"c": 0, "e": "RADIUS también se ve en puertos viejos 1645/1646. El 49 es la huella inconfundible de TACACS+.", "o": ["TACACS+ TCP 49; RADIUS UDP 1812 (autenticación) y 1813 (accounting)", "TACACS+ UDP 69; RADIUS TCP 443", "Ambos en TCP 22", "TACACS+ TCP 1812; RADIUS UDP 49"], "q": "Puertos estándar:"}, {"c": 2, "e": "«aaa new-model» enciende el framework; ojo: al activarlo, las líneas pasan a pedir autenticación AAA: deja una sesión abierta y un usuario local de respaldo.", "o": ["aaa enable", "aaa start", "aaa new-model", "service aaa on"], "q": "¿Qué comando activa el modelo AAA en un equipo IOS XE?"}, {"c": 1, "e": "Ejemplo: «aaa authentication login default group tacacs+ local»: si el servidor no responde, cae a la base local. El respaldo se configura, no se improvisa.", "o": ["Para listar los usuarios", "Para definir el orden de métodos a intentar (ej. primero TACACS+, luego local)", "Para filtrar paquetes", "Para ordenar los cables"], "q": "¿Para qué sirve una lista de métodos (method list) en AAA?"}, {"c": 0, "e": "Trazabilidad y bajas individuales: la contraseña compartida se la lleva quien se va de la empresa.", "o": ["Cada administrador entra con su usuario: se sabe quién hizo cada cambio y se da de baja a una persona sin afectar a los demás", "Es más barato", "Elimina las contraseñas", "No necesita servidor"], "q": "Ventaja de cuentas individuales con AAA frente a una contraseña compartida de enable:"}, {"c": 0, "e": "«secret» guarda hash con sal (tipo 9/8 en equipos modernos); «password» deja texto plano o cifrado débil. Nunca reutilices la contraseña de enable.", "o": ["username admin privilege 15 secret <contraseña> (con hash)", "enable password 12345", "username admin nopassword", "username admin password 12345 (texto plano)"], "q": "Un usuario local se crea de forma segura con…"}, {"c": 2, "e": "Autenticación identifica; autorización limita (ej. TACACS+ puede permitir unos comandos y negar otros por usuario).", "o": ["La velocidad del puerto", "El registro histórico de sesiones", "Qué comandos y servicios puede ejecutar cada usuario ya autenticado", "Quién eres"], "q": "La autorización en AAA controla…"}, {"c": 0, "e": "Accounting es la bitácora: quién entró, cuándo y qué comandos ejecutó. Clave para auditorías e investigación de incidentes.", "o": ["Sesiones, comandos ejecutados y tiempos, para auditoría", "Las rutas aprendidas", "El inventario de hardware", "Solo los inicios de sesión fallidos"], "q": "El «accounting» de AAA registra…"}], "sub": "TACACS+ y RADIUS para administrar los equipos", "title": "Usuarios locales y AAA"}, {"id": "4.2", "qs": [{"c": 2, "e": "SCP y SFTP se montan sobre SSH (TCP 22). FTP manda usuario y contraseña en claro; TFTP ni siquiera pide autenticación.", "o": ["Comprimen los archivos", "Usan puertos más altos", "Viajan sobre SSH: cifrado y con autenticación", "No necesitan servidor"], "q": "¿Por qué SCP y SFTP son seguros frente a FTP y TFTP?"}, {"c": 0, "e": "Sin SSH funcional y sin el servidor SCP habilitado, la copia se rechaza. De fábrica viene apagado por seguridad.", "o": ["SSH configurado, un usuario local y «ip scp server enable»", "Nada, viene abierto de fábrica", "Un servidor DNS", "Solo activar TFTP"], "q": "Para que el equipo IOS XE acepte copias SCP entrantes se necesita…"}, {"c": 0, "e": "La sintaxis copy es uniforme: origen y destino como sistemas de archivos (flash:, scp:, sftp:, tftp:).", "o": ["copy running-config scp:", "backup config scp", "write scp", "copy config tftp-secure"], "q": "Comando para respaldar la configuración en ejecución hacia un servidor SCP:"}, {"c": 2, "e": "Para subir una imagen IOS y verificarla, SFTP da más control (listar, renombrar, reanudar si se corta).", "o": ["SCP cifra y SFTP no", "SFTP usa UDP", "SFTP permite navegar directorios, reanudar y administrar archivos remotos; SCP es copia directa y simple", "SCP solo sirve en Windows"], "q": "Diferencia práctica entre SCP y SFTP:"}, {"c": 1, "e": "«verify /md5» contra el hash oficial: una imagen corrupta puede dejar el equipo sin arrancar.", "o": ["Cambiarle el nombre a .bin", "Comparar el hash (MD5/SHA) con el publicado por Cisco", "Ninguna", "Borrar la imagen vieja primero"], "q": "Al copiar una imagen de IOS nueva, ¿qué verificación se hace antes de reiniciar con ella?"}, {"c": 2, "e": "Su simplicidad es su virtud y su riesgo: nada de credenciales ni cifrado. En producción se prefiere SCP/SFTP.", "o": ["Es el más seguro", "Cifra con SSH", "Es simple y rápido para mover archivos sin autenticación en entornos controlados", "Requiere usuario y contraseña"], "q": "TFTP sigue viéndose en laboratorios porque…"}, {"c": 1, "e": "El running-config es un tesoro para un atacante (usuarios, claves, topología). Por eso se mueve por SCP/SFTP y se custodia.", "o": ["Como un archivo cualquiera", "Como información sensible: se transfiere cifrado y se guarda protegido", "Se puede mandar por correo en claro", "Se publica en el repositorio público"], "q": "Un respaldo de configuración contiene contraseñas y claves. ¿Cómo debe tratarse?"}, {"c": 1, "e": "22 = SSH y su familia (SCP, SFTP). 23 es Telnet (en claro, prohibido) y 69 es TFTP.", "o": ["UDP 69", "TCP 22", "TCP 21", "TCP 23"], "q": "Puerto de SSH, y por tanto de SCP/SFTP:"}, {"c": 0, "e": "Sin espacio, la copia se corta y puedes quedarte sin imagen válida: «show flash:» primero.", "o": ["Que haya espacio libre suficiente en la flash", "El color del cable", "Que no haya usuarios conectados nunca", "La hora del reloj solamente"], "q": "Antes de actualizar el IOS con una imagen copiada por SFTP, además del hash conviene verificar…"}], "sub": "Copiar configuración y software sin texto plano", "title": "Gestión con SFTP/SCP"}, {"id": "4.3", "qs": [{"c": 0, "e": "Las IP privadas no se enrutan en Internet: NAT las traduce a públicas en el router de borde.", "o": ["Para traducir direcciones privadas a públicas y así salir a Internet", "Para cifrar el tráfico", "Para resumir rutas", "Para asignar direcciones por DHCP"], "q": "¿Para qué sirve NAT?"}, {"c": 0, "e": "Local = como se ve desde adentro; global = como se ve desde afuera. Inside/outside dicen de qué lado del NAT está el equipo.", "o": ["La IP privada del host interno y la IP pública con la que se presenta afuera", "Dos IP del proveedor", "La IP pública y la privada del host interno", "La IP del servidor externo vista desde adentro y desde afuera"], "q": "«Inside local» e «inside global» son, respectivamente…"}, {"c": 0, "e": "Cada sesión recibe un puerto único en la IP pública: miles de sesiones con una sola dirección.", "o": ["El número de puerto de origen", "La VLAN", "El hostname", "La dirección MAC"], "q": "PAT (sobrecarga) permite que muchos hosts compartan una sola IP pública diferenciándolos por…"}, {"c": 3, "e": "Sin «overload», un pool dinámico asigna una IP pública por host hasta agotarse; con overload, comparten por puertos.", "o": ["El registro de errores", "El balanceo de carga", "El NAT estático", "PAT: sobrecargar una IP o un pool con muchas sesiones"], "q": "La palabra clave «overload» en una regla NAT activa…"}, {"c": 1, "e": "Sin interfaces marcadas o sin ACL que seleccione el tráfico, no hay traducción aunque exista el pool.", "o": ["Solo crear el pool, nada más importa", "Marcar interfaces inside/outside, crear la ACL con el tráfico a traducir y ligar la ACL al pool o a la interfaz con overload", "Apagar el routing", "Configurar el DNS primero"], "q": "Orden correcto al configurar NAT dinámico/PAT:"}, {"c": 1, "e": "Ahí se ve cada sesión: inside local ↔ inside global con sus puertos. «show ip nat statistics» resume contadores.", "o": ["show nat all", "show ip nat translations", "show ip translations nat", "show running-config nat"], "q": "¿Qué comando muestra las traducciones activas?"}, {"c": 0, "e": "Uno a uno y permanente: así un servidor web interno es alcanzable desde Internet con una IP pública fija.", "o": ["Publicar un servidor interno: la misma IP pública siempre mapea al mismo host privado", "Que los usuarios naveguen", "Reemplazar al firewall", "Ahorrar puertos"], "q": "Un NAT estático se usa típicamente para…"}, {"c": 0, "e": "En NAT la ACL selecciona, no filtra en la interfaz: lo que permites se traduce; lo demás pasa sin traducir (y puede fallar afuera).", "o": ["Qué direcciones de origen serán traducidas (las que la ACL permite)", "Qué tráfico se bloquea en la interfaz", "Los puertos del switch", "Las rutas a anunciar"], "q": "¿Qué define la ACL dentro de una configuración NAT?"}, {"c": 1, "e": "Tráfico no seleccionado = tráfico no traducido: revisa la ACL y los «ip nat inside/outside» antes que nada.", "o": ["El DNS está caído", "Su red no está permitida en la ACL de NAT o falta marcar la interfaz inside", "El cable es cruzado", "El pool tiene demasiadas IP"], "q": "Un usuario navega, pero su IP privada «se filtra» a Internet sin traducir. Causa probable:"}], "sub": "Inside/outside: traducir privados a públicos", "title": "NAT/PAT en IOS XE"}, {"id": "4.4", "qs": [{"c": 2, "e": "A = IPv4. Su gemelo para IPv6 es el AAAA (cuatro veces más bits, cuatro A).", "o": ["Una IP a un nombre", "Un nombre a una dirección IPv6", "Un nombre a una dirección IPv4", "Un alias a otro nombre"], "q": "Un registro A resuelve…"}, {"c": 0, "e": "AAAA: 128 bits frente a los 32 del registro A.", "o": ["AAAA", "A", "CNAME", "PTR"], "q": "El registro que resuelve un nombre a IPv6 es…"}, {"c": 1, "e": "Ejemplo: www.ejemplo.com es CNAME de servidor1.ejemplo.com; si el servidor cambia de IP, solo se toca un registro.", "o": ["Para declarar los servidores de correo", "Para crear un alias: un nombre apunta a otro nombre (el nombre canónico)", "Para apuntar un nombre a una dirección IP directamente", "Para la resolución inversa"], "q": "¿Para qué sirve un CNAME?"}, {"c": 1, "e": "Cada MX lleva una preferencia: el valor MENOR es el servidor preferido; los mayores son respaldo.", "o": ["Las IP de los usuarios", "Los servidores que reciben el correo del dominio, con su prioridad", "El servidor web principal", "Los servidores DNS de la zona"], "q": "Los registros MX indican…"}, {"c": 0, "e": "En MX la preferencia funciona al revés de lo intuitivo: gana el número más bajo.", "o": ["Prioridad 10 (menor = más preferido)", "Prioridad 30", "Al que responda en IPv6", "A ambos por igual siempre"], "q": "Hay dos MX: prioridad 10 y prioridad 30. El correo se entrega primero al de…"}, {"c": 0, "e": "NS dice quién manda en la zona: esos servidores son la fuente oficial de respuestas para el dominio.", "o": ["Los servidores de nombres autoritativos del dominio", "Los servidores de correo", "Las redes permitidas", "Los alias del sitio"], "q": "Los registros NS declaran…"}, {"c": 2, "e": "PTR vive en las zonas inversas (in-addr.arpa); sirve para verificar remitentes de correo y para que traceroute muestre nombres.", "o": ["Apuntar un alias a un nombre", "Declarar servidores de correo", "Resolución inversa: de una dirección IP a un nombre", "Firmar la zona"], "q": "Un registro PTR se usa para…"}, {"c": 0, "e": "IP sí, nombres no = DNS. Revisa qué servidor DNS tiene el cliente y que la zona tenga sus registros A/AAAA.", "o": ["La resolución DNS (registros o servidor DNS)", "La capa física", "El gateway", "El NAT"], "q": "Un cliente navega por IP pero no por nombre. El ping a 8.8.8.8 funciona y a google.com no. ¿Falla en…?"}, {"c": 3, "e": "Por eso antes de una migración se baja el TTL con anticipación: las cachés ajenas no se pueden purgar a mano.", "o": ["Los registros NS tardan días siempre", "El PTR no se actualizó", "El CNAME está roto", "El TTL: las cachés DNS conservan la respuesta anterior hasta que expira"], "q": "Cambias el servidor web a otra IP y actualizas el registro A, pero mucha gente sigue llegando a la IP vieja por un rato. ¿Por qué?"}], "sub": "A, AAAA, CNAME, MX, NS y PTR: quién responde qué", "title": "DNS: registros"}, {"id": "4.5", "qs": [{"c": 3, "e": "IPsec protege el contenido (cifrado), detecta alteraciones (integridad) y verifica quién está al otro lado (autenticación).", "o": ["Compresión de video", "Direcciones IP ilimitadas", "Mayor velocidad", "Confidencialidad, integridad y autenticación del tráfico entre dos extremos"], "q": "¿Qué garantiza IPsec en una VPN?"}, {"c": 1, "e": "Sitio a sitio = oficina con oficina, transparente para los usuarios. Acceso remoto = el empleado con su cliente VPN.", "o": ["La sitio a sitio no cifra", "La sitio a sitio une redes completas vía gateways; la de acceso remoto conecta usuarios individuales a la red", "La de acceso remoto solo usa cable", "Son lo mismo con distinto nombre"], "q": "Diferencia entre una VPN sitio a sitio y una de acceso remoto:"}, {"c": 1, "e": "IKE fase 1 crea el canal seguro de gestión; la fase 2 negocia los túneles de datos (IPsec SA). Sin IKE no hay túnel.", "o": ["Transporta los datos del usuario", "Negocia y establece las asociaciones de seguridad (claves y parámetros) en sus fases 1 y 2", "Asigna las IP internas", "Reemplaza al routing"], "q": "¿Qué hace IKE en una VPN IPsec?"}, {"c": 0, "e": "En la práctica casi todo es ESP: AH no ofrece confidencialidad y su protección de la cabecera choca con NAT.", "o": ["ESP cifra y autentica; AH solo autentica e integra, sin cifrar (y se lleva mal con NAT)", "Son dos nombres del mismo protocolo", "AH cifra y ESP no", "ESP solo sirve en IPv6"], "q": "ESP frente a AH:"}, {"c": 0, "e": "Sitio a sitio = modo túnel. Transporte se ve en escenarios host a host o como complemento (ej. con GRE se usa para proteger el túnel).", "o": ["En túnel se protege el paquete IP completo dentro de uno nuevo (típico entre gateways); en transporte solo la carga, conservando la cabecera original", "El túnel no cifra nada", "El transporte es solo para IPv6", "El túnel es exclusivo de acceso remoto"], "q": "Modo túnel vs modo transporte:"}, {"c": 0, "e": "La fase 2 protege solo el tráfico definido en las ACL crypto: si no son espejo, ese tráfico no entra al túnel.", "o": ["Los intereses de tráfico (ACL del túnel) no coinciden en espejo entre ambos extremos", "La MTU de la LAN es 1500", "El DNS está caído", "El cable es muy largo"], "q": "Una VPN sitio a sitio está «arriba» pero no pasa tráfico de datos. Causa frecuente:"}, {"c": 0, "e": "ESP no tiene puertos que PAT pueda mapear; NAT-T lo envuelve en UDP/4500 para cruzar dispositivos NAT.", "o": ["Que ESP no lleva puertos y NAT no puede traducirlo: se encapsula IPsec en UDP 4500", "La falta de IP públicas en LAN", "El vencimiento de certificados", "La lentitud del túnel"], "q": "¿Qué problema resuelve NAT-T (NAT Traversal) en IPsec?"}, {"c": 2, "e": "El túnel protege el canal; la identidad la da la autenticación, idealmente con un segundo factor.", "o": ["Que comparta su contraseña por correo", "Una IP pública fija en casa", "Autenticación de usuario (y cada vez más MFA) contra AAA/directorio", "Nada, el túnel basta"], "q": "En acceso remoto, además del túnel, ¿qué suele pedirse al usuario?"}, {"c": 1, "e": "La sobrecarga de cabeceras IPsec reduce el MTU útil: paquetes grandes se fragmentan o se pierden. Se ajusta con MTU/MSS en el túnel.", "o": ["El DHCP deja de asignar", "El ping funciona pero las aplicaciones se traban o las páginas cargan a medias", "El túnel no negocia", "El router se reinicia"], "q": "Síntoma clásico de MTU no ajustada en una VPN:"}], "sub": "Acceso remoto y sitio a sitio, protocolos y modos", "title": "IPsec y VPN"}, {"id": "4.6", "qs": [{"c": 3, "e": "Estándar = solo origen. Extendida = origen, destino, protocolo y puertos.", "o": ["Puerto TCP", "Protocolo y puerto destino", "Dirección de destino", "Dirección IP de origen"], "q": "Una ACL estándar filtra solo por…"}, {"c": 0, "e": "La extendida es precisa: se pone temprano. La estándar, al filtrar solo por origen, si se pone temprano bloquearía destinos legítimos.", "o": ["La extendida cerca del origen (descarta pronto) y la estándar cerca del destino (para no bloquear de más)", "La estándar cerca del origen y la extendida cerca del destino", "La estándar en el servidor", "Ambas siempre en el core"], "q": "Regla de colocación clásica:"}, {"c": 1, "e": "El número delata el tipo (también hay rangos expandidos: estándar 1300–1999, extendida 2000–2699).", "o": ["Ambas de 1 a 50", "Estándar 1–99, extendida 100–199", "Estándar 2000–2699, extendida 3000–3699", "Estándar 100–199, extendida 1–99"], "q": "Rangos de numeración de ACL IPv4:"}, {"c": 2, "e": "Por eso una ACL con solo entradas «deny» bloquea todo: falta el permit explícito para lo legítimo.", "o": ["Una excepción para el administrador", "Un registro de log", "Un deny any implícito: lo que no se permite explícitamente, se niega", "Un permit any implícito"], "q": "Al final de toda ACL existe siempre…"}, {"c": 2, "e": "Wildcard es la máscara invertida: 0 = debe coincidir, 1 = no importa. 0.0.0.255 acompaña a un /24.", "o": ["Cualquier dirección", "Un /16", "Un /24 (coincide en los primeros tres octetos)", "Un /32"], "q": "La máscara wildcard 0.0.0.255 equivale a…"}, {"c": 2, "e": "El orden manda: una entrada general arriba puede tapar a una específica de abajo. En ACL nombradas se editan por número de secuencia.", "o": ["Todas a la vez", "Solo la última", "En orden, de arriba hacia abajo, y se aplica la primera coincidencia", "De la más específica a la menos, automáticamente"], "q": "Las entradas de una ACL se evalúan…"}, {"c": 2, "e": "Con numeradas clásicas, corregir una línea solía implicar rehacer la lista; con nombradas editas por secuencia.", "o": ["Filtra más rápido", "Admite IPv6 también", "Permite insertar y borrar líneas individuales por su número de secuencia y lleva un nombre descriptivo", "No necesita aplicarse a una interfaz"], "q": "Ventaja de una ACL nombrada frente a una numerada:"}, {"c": 3, "e": "La misma interfaz puede tener una ACL de entrada y otra de salida (IPv4). Dónde y en qué sentido se aplica cambia por completo el resultado.", "o": ["Globalmente a todo el router a la vez", "Directamente a los usuarios", "Solo en interfaces WAN", "Por interfaz, por protocolo y por dirección (entrada o salida)"], "q": "Una ACL se aplica…"}, {"c": 1, "e": "Filtrar por puerto exige ACL extendida: «permit tcp 10.1.1.0 0.0.0.255 host 172.16.1.10 eq 80».", "o": ["Estándar, porque filtra puertos", "Extendida: origen 10.1.1.0 0.0.0.255, destino host 172.16.1.10, eq 80 en TCP", "Numerada estándar 10", "De capa 2"], "q": "Para permitir solo HTTP desde la red 10.1.1.0/24 hacia un servidor 172.16.1.10 se usa una ACL…"}], "sub": "Estándar, extendida, numerada y nombrada", "title": "ACL IPv4"}, {"id": "4.7a", "qs": [{"c": 2, "e": "Snooping decide qué puertos pueden OFRECER DHCP: solo los confiables (trusted), típicamente el uplink hacia el servidor real.", "o": ["El escaneo de puertos", "El robo de contraseñas por Telnet", "Un servidor DHCP falso (rogue) que reparte gateways o DNS maliciosos", "La saturación de la tabla de rutas"], "q": "¿Qué ataque frena DHCP snooping?"}, {"c": 1, "e": "Si un puerto untrusted intenta mandar un Offer de DHCP, el switch lo descarta. El puerto hacia el servidor legítimo se marca trusted a mano.", "o": ["Apagados", "No confiables (untrusted): solo pueden enviar mensajes de cliente", "Confiables (trusted)", "En modo trunk"], "q": "Al activarse DHCP snooping, por defecto todos los puertos quedan…"}, {"c": 3, "e": "Esa tabla es oro: la reutilizan DAI y port security/IP source guard para validar quién debería estar en cada puerto.", "o": ["Usuarios con contraseñas", "Rutas con next-hop", "VLAN con nombres", "MAC, IP asignada, VLAN y puerto de cada cliente"], "q": "La tabla que construye DHCP snooping (binding table) asocia…"}, {"c": 0, "e": "Se enciende por VLAN: «ip dhcp snooping» global más «ip dhcp snooping vlan 10,20» y los trusted donde corresponda.", "o": ["Por VLAN específica (ip dhcp snooping vlan X)", "En el router, no en el switch", "Globalmente sin importar la VLAN", "Solo en puertos de acceso de voz"], "q": "DHCP snooping se activa…"}, {"c": 0, "e": "Miles de Discover con MAC falsas vacían el pool y tumban la red: el rate limit corta la inundación en el puerto.", "o": ["Para frenar ataques de agotamiento del pool (DHCP starvation) que inundan con Discover falsos", "Para priorizar la voz", "Para dar más velocidad a los clientes", "Para apagar el puerto cada hora"], "q": "¿Para qué sirve el límite de tasa (rate limit) en puertos untrusted?"}, {"c": 0, "e": "El servidor ve de dónde viene la petición (circuito/puerto), útil para políticas por ubicación y para auditoría.", "o": ["Identificar en qué switch y puerto se conectó el cliente que pide la IP", "Cifrar el Discover", "Evitar el broadcast", "Duplicar el pool"], "q": "La opción 82 que inserta DHCP snooping/relay sirve para…"}, {"c": 0, "e": "El error número uno al desplegarlo: olvidar marcar trusted el uplink/servidor. La seguridad mal encendida también tumba la red.", "o": ["El puerto hacia el servidor DHCP real quedó untrusted y sus ofertas se descartan", "El DNS dejó de funcionar", "La VLAN cambió de número", "El pool se borró solo"], "q": "Se activa snooping y «de la nada» nadie obtiene IP. Causa probable:"}, {"c": 3, "e": "Snooping valida quién ofrece; el agotamiento (starvation) se corta limitando cuántos mensajes DHCP por segundo acepta un puerto.", "o": ["LLDP", "STP", "NAT", "Rate limit en puertos untrusted (y port security)"], "q": "DHCP snooping protege directamente contra mensajes DHCP de servidor falsos. El cliente falso que pide miles de IP se mitiga con…"}, {"c": 2, "e": "La tabla es la memoria de quién tiene qué IP; puede guardarse en base de datos del switch para sobrevivir reinicios.", "o": ["Porque cambia las MAC", "Porque borra las VLAN", "Porque DAI y otras funciones dependen de ella: sin bindings, validaciones legítimas pueden fallar", "Porque ocupa mucha memoria"], "q": "¿Por qué la binding table debe persistir o reconstruirse con cuidado tras un reinicio del switch?"}], "sub": "Solo servidores DHCP autorizados en la red", "title": "Seguridad L2: DHCP snooping"}, {"id": "4.7b", "qs": [{"c": 3, "e": "Con ARP falso, el atacante se pone «en medio» entre la víctima y su gateway. DAI verifica que cada ARP sea coherente con la realidad.", "o": ["Servidores DHCP falsos", "Adivinanza de contraseñas", "Tormentas de broadcast", "ARP spoofing/poisoning: respuestas ARP falsas que desvían el tráfico (man-in-the-middle)"], "q": "¿Qué ataque mitiga Dynamic ARP Inspection (DAI)?"}, {"c": 2, "e": "Si un ARP anuncia una IP desde una MAC o puerto que no coincide con el binding, se descarta. Por eso DAI necesita DHCP snooping activo.", "o": ["La tabla de rutas", "El servidor DNS", "La binding table de DHCP snooping (MAC–IP–puerto–VLAN)", "La lista de usuarios AAA"], "q": "DAI valida cada ARP contra…"}, {"c": 3, "e": "Los equipos con IP manual no aparecen en la tabla de snooping: se les crea una ACL de ARP o binding estático para exceptuarlos.", "o": ["DAI bloquea todas las IP estáticas por diseño sin excepción", "Su MAC es muy vieja", "DAI exige IPv6", "No tiene binding en la tabla: hay que crearle una entrada manual (ARP ACL o binding estático)"], "q": "Un equipo con IP estática (sin pasar por DHCP) pierde red al activar DAI. ¿Por qué?"}, {"c": 2, "e": "La inspección se hace en el borde (puertos de acceso). Los uplinks se marcan trusted para no cortar el tráfico legítimo agregado.", "o": ["Apagados", "Untrusted siempre", "Trusted, para que los ARP validados aguas arriba no se re-inspeccionen ni se bloqueen", "Con rate limit de 1 pps"], "q": "Los puertos hacia otros switches o hacia el gateway se configuran en DAI como…"}, {"c": 1, "e": "Descartar + registrar: el log revela qué puerto está intentando envenenar la red.", "o": ["Apaga el switch", "Se descarta y se registra (log); puede limitarse la tasa para evitar inundaciones de ARP falsos", "Se reenvía con una advertencia", "Se convierte en DHCP"], "q": "¿Qué pasa con un ARP que no pasa la validación de DAI?"}, {"c": 2, "e": "Orden de despliegue: primero snooping (y sus trusted bien puestos), después DAI sobre esa base.", "o": ["Snooping depende de DAI", "Son rivales, se usa uno u otro", "DAI depende de la binding table que construye DHCP snooping (en redes con DHCP)", "Ninguna, no se relacionan"], "q": "DAI y DHCP snooping: la relación correcta es…"}, {"c": 1, "e": "Las validaciones adicionales comparan las MAC del encabezado Ethernet contra las del cuerpo ARP y descartan IP imposibles (0.0.0.0, multicast).", "o": ["El hostname del equipo", "La MAC de destino y la coherencia de la IP con la trama Ethernet (validaciones extra src-mac, dst-mac, ip)", "La versión de Windows", "El navegador del usuario"], "q": "Además de IP y MAC, DAI puede validar opcionalmente…"}, {"c": 2, "e": "Si el puerto supera la tasa, se pone en err-disabled: mejor un puerto caído que un switch ahogado.", "o": ["Para ahorrar energía", "Porque ARP es muy rápido", "Porque inspeccionar ARP consume CPU: sin límite, una inundación de ARP se vuelve un DoS contra el propio switch", "Para priorizar el tráfico de datos"], "q": "¿Por qué DAI aplica un límite de tasa de ARP en puertos untrusted (15 pps por defecto)?"}, {"c": 3, "e": "La víctima cree que la MAC del gateway es la del atacante: todo su tráfico sale por ahí. DAI corta eso en el puerto.", "o": ["El switch cambia de VLAN solo", "El DNS deja de existir", "Los equipos pierden su IP", "El tráfico hacia el gateway pasa por la máquina del atacante; puede haber intermitencia y robo de credenciales"], "q": "Síntoma típico de un ataque de ARP spoofing SIN DAI:"}], "sub": "ARP validado contra la tabla de bindings", "title": "Seguridad L2: Dynamic ARP Inspection"}, {"id": "4.7c", "qs": [{"c": 1, "e": "Un bucle sin STP recircula las tramas para siempre: la red se llena de copias y todo se arrastra.", "o": ["Muchos usuarios navegando a la vez", "Tráfico broadcast/multicast descontrolado (frecuentemente por un bucle L2) que satura la red y los CPU", "Un ataque de phishing", "Una falla del proveedor"], "q": "¿Qué es una tormenta de broadcast?"}, {"c": 2, "e": "Se define un umbral (porcentaje del ancho de banda o paquetes por segundo) y lo que lo excede se descarta o se sanciona.", "o": ["La longitud de los cables", "Las rutas OSPF", "La tasa de tráfico broadcast, multicast y/o unicast desconocido que se acepta", "El número de usuarios"], "q": "Storm control limita en cada puerto…"}, {"c": 2, "e": "Apagar el puerto es lo más drástico y lo más eficaz contra un bucle; el descarte con aviso es más suave para picos legítimos.", "o": ["Cambiar la VLAN del puerto", "Reiniciar el switch", "Descartar el exceso, generar un aviso (trap/log) o apagar el puerto (shutdown)", "Activar OSPF"], "q": "Acciones posibles cuando se supera el umbral de storm control:"}, {"c": 2, "e": "Storm control es el extintor; STP es la instalación eléctrica bien hecha. Se usan juntos.", "o": ["Porque solo funciona en IPv6", "Porque STP es de capa 3", "Porque solo limita el daño: no elimina la causa (el bucle); STP previene el bucle bloqueando puertos", "Porque es más caro"], "q": "¿Por qué storm control NO sustituye a STP?"}, {"c": 0, "e": "Si el destino no está en la tabla CAM, el switch inunda por la VLAN: otra fuente de tráfico masivo controlable con storm control.", "o": ["La tabla MAC no tiene la dirección destino (ej. se llenó o expiró) y el switch trata la trama como broadcast", "Hay un servidor DHCP falso", "Se activa LLDP", "El switch conoce todas las MAC"], "q": "El unicast desconocido (unknown unicast) se inunda cuando…"}, {"c": 3, "e": "El nivel se expresa en porcentaje del ancho de banda (o en pps según la plataforma y el comando).", "o": ["5 tormentas por hora", "Nivel de severidad 5 de syslog", "5 puertos permitidos", "Se limita el broadcast al 5% del ancho de banda del puerto"], "q": "Umbral típico: «storm-control broadcast level 5.00» significa…"}, {"c": 3, "e": "Límites copiados sin medir cortan servicios reales: primero se conoce el nivel normal, luego se pone el umbral encima.", "o": ["Las cámaras usan DHCP falso", "El multicast siempre debe bloquearse", "Storm control no afecta al multicast", "El umbral de multicast quedó por debajo del tráfico normal de video: hay que dimensionar los umbrales al perfil real"], "q": "Una red de cámaras descubre que su multicast legítimo se corta desde que activaron storm control. Causa:"}, {"c": 3, "e": "Malware, NIC dañadas y aplicaciones que inundan: storm control contiene cualquier fuente, no solo bucles.", "o": ["Tener muchos switches", "El nombre de la VLAN", "La hora del día", "Un usuario con cable en mal estado que genera errores, o un equipo infectado inundando la red"], "q": "Además de bucles, ¿qué puede disparar una tormenta?"}, {"c": 1, "e": "Es una función del puerto de acceso/uplink del switch: ahí se miden y se cortan las tasas entrantes.", "o": ["En el router WAN únicamente", "Por interfaz en el switch (entrada del puerto)", "En cada PC", "En el servidor DHCP"], "q": "¿Dónde se configura storm control?"}], "sub": "Frenar tormentas de broadcast, multicast y unicast", "title": "Seguridad L2: storm control"}, {"id": "4.7d", "qs": [{"c": 0, "e": "Con los RA los hosts aprenden prefijo, gateway y parámetros sin DHCP. Quien controle los RA, controla la salida de los hosts.", "o": ["El mensaje con el que un router IPv6 anuncia el prefijo y se ofrece como gateway (base de SLAAC)", "Un escaneo de red", "Un tipo de DHCP", "Un anuncio de rutas BGP"], "q": "¿Qué es un Router Advertisement (RA) en IPv6?"}, {"c": 0, "e": "Un RA falso puede poner al atacante como gateway (man-in-the-middle) o anunciar prefijos basura que dejan a los hosts sin salida.", "o": ["Un equipo cualquiera se anuncia como router IPv6 (rogue RA) y captura o tumba el tráfico de los hosts", "El secuestro de sesiones SSH", "El robo de direcciones MAC", "La inundación de ARP"], "q": "El ataque que frena RA guard es…"}, {"c": 2, "e": "En puertos de host, los RA se descartan; el uplink hacia el router legítimo se clasifica como puerto de router.", "o": ["Asignando los prefijos", "Bloqueando todo IPv6", "Filtrando los RA según el puerto: solo los puertos autorizados (hacia routers reales) pueden enviarlos", "Traduciendo direcciones"], "q": "RA guard actúa en el switch…"}, {"c": 2, "e": "Como en DHCP snooping: la clasificación trusted/router es la mitad de la configuración. Seguridad mal puesta = red caída.", "o": ["Nada, no afecta", "IPv4 deja de funcionar", "Los hosts dejan de aprender gateway/prefijo IPv6 porque los RA legítimos también se descartan", "Se duplica la velocidad"], "q": "Si RA guard se activa sin clasificar bien los puertos, el síntoma es…"}, {"c": 2, "e": "La misma filosofía: el switch decide qué puertos pueden hablar como infraestructura (servidor DHCP, router) y cuáles solo como clientes.", "o": ["Port mirroring", "NAT", "DHCP snooping: solo fuentes autorizadas pueden «ofrecer» servicios de red en el puerto correcto", "OSPF"], "q": "RA guard es el equivalente IPv6 de qué idea de IPv4:"}, {"c": 0, "e": "Por eso el RA es tan poderoso: define la identidad de la red para cada host que lo escucha.", "o": ["El prefijo de la red, la dirección link-local del router como gateway y banderas como la de usar DHCPv6", "Las claves de otros hosts", "La contraseña del Wi-Fi", "La tabla de rutas completa"], "q": "¿Qué aprende un host de un RA legítimo?"}, {"c": 3, "e": "El clásico «se cayó IPv6 en un piso»: un solo equipo anunciándose como router basta. RA guard lo descarta en su puerto.", "o": ["Borra las VLAN", "Ninguno, es solo un router más", "Apaga los switches", "Sus RA compiten con los oficiales: hosts que lo toman como gateway quedan sin Internet o con conectividad intermitente"], "q": "Un usuario conecta un router casero mal configurado a la red de la oficina. Sin RA guard, el daño posible es…"}, {"c": 1, "e": "Los atacantes escondían RA tras encabezados fragmentados; la inspección de primer salto moderna valida el paquete completo.", "o": ["No puede ver nada", "Las plataformas lo combinan con inspección IPv6 (first-hop security) que valida cabeceras para que el RA no se esconda tras encabezados de extensión", "Solo revisa el nombre del host", "Solo funciona con DHCPv6"], "q": "¿RA guard inspecciona también extensiones tramposas del mensaje?"}, {"c": 3, "e": "First-hop security vive en el acceso: es el switch quien ve qué puerto intenta hablar como router.", "o": ["En el firewall perimetral únicamente", "En el proveedor de Internet", "En cada servidor", "En los switches de acceso, por puerto/VLAN, como parte de la seguridad de primer salto IPv6"], "q": "¿Dónde se aplica RA guard?"}], "sub": "Que ningún impostor se anuncie como router IPv6", "title": "Seguridad L2: RA guard"}, {"id": "4.7e", "qs": [{"c": 3, "e": "Port security ata el puerto a las MAC esperadas: si aparece otra, el switch reacciona según el modo de violación configurado.", "o": ["El acceso a la consola", "Las contraseñas de los usuarios", "La velocidad del puerto", "Qué direcciones MAC (y cuántas) pueden conectarse a un puerto"], "q": "¿Qué controla port security en un switch?"}, {"c": 3, "e": "Protect descarta en silencio; restrict descarta y avisa/registra; shutdown descarta y apaga el puerto (err-disabled). Shutdown es el predeterminado.", "o": ["Open, closed, filtered", "Allow, deny, log", "Learn, stick, drop", "Protect, restrict y shutdown"], "q": "Los tres modos de violación de port security son…"}, {"c": 3, "e": "Sticky = aprendizaje con memoria: ideal para fijar el equipo legítimo sin teclear MACs, y sobrevive reinicios si se guarda la configuración.", "o": ["Bloquea el puerto para siempre", "Se pega al chasis del switch", "Cambia cada hora", "El switch aprende la MAC del primer equipo conectado y la guarda en la configuración como si se hubiera escrito a mano"], "q": "¿Qué hace una MAC «sticky»?"}, {"c": 3, "e": "El puerto no revive solo (sin recovery): primero se retira al intruso o se ajusta la política, luego se levanta.", "o": ["Cambiar el cable", "Reiniciar todo el switch", "Borrar la VLAN", "Corregir la causa y reactivar con shutdown/no shutdown (o configurar errdisable recovery)"], "q": "Un puerto amanece en estado err-disabled tras conectar un equipo no autorizado. Para revivirlo:"}, {"c": 3, "e": "El máximo debe reflejar la realidad del puesto: teléfono + PC = al menos 2. Un máximo mal calculado tumba usuarios legítimos.", "o": ["Porque 1 es ilegal", "Porque el teléfono usa dos MAC siempre", "Porque sí, es el estándar", "Porque por ese puerto hablan dos dispositivos (el teléfono y la PC que cuelga de él), a veces en VLAN distintas"], "q": "Límite de MAC por puerto: ¿por qué un puerto con teléfono IP y PC suele permitir 2 o 3?"}, {"c": 1, "e": "Es control de acceso físico-lógico en el borde: la MAC no autorizada no pasa, y con shutdown el intento queda registrado.", "o": ["Virus en el correo", "Que alguien desconecte un equipo y conecte el suyo (o un switch/hub no autorizado) en ese puerto", "Ataques desde Internet", "Fallos eléctricos"], "q": "Port security protege contra…"}, {"c": 1, "e": "Con la tabla llena, el switch inunda unicast desconocido por la VLAN: el atacante podría espiar tráfico ajeno. El límite lo evita.", "o": ["Cifra la tabla", "Limita cuántas MAC puede aprender el puerto: sin límite, un atacante inundaría la tabla y el switch inundaría tráfico como un hub", "Apaga el STP", "Bloquea los broadcast"], "q": "También mitiga el desbordamiento de la tabla MAC (CAM overflow) porque…"}, {"c": 1, "e": "Restrict es el punto medio: protege y avisa sin dejar al usuario legítimo sin puerto si fue un error.", "o": ["Pasan pero se registran", "Se descartan, se incrementa un contador y se genera aviso (log/trap), sin apagar el puerto", "Se redirigen a otra VLAN", "El puerto se apaga"], "q": "¿Qué pasa con las tramas de una MAC no autorizada en modo «restrict»?"}, {"c": 1, "e": "Sin aging, la primera MAC aprendida ocuparía el lugar para siempre; con aging por inactividad, el puesto puede cambiar de equipo legítimamente.", "o": ["Borrar la configuración cada día", "Liberar MAC aprendidas tras un tiempo (absoluto o por inactividad), útil en puertos de uso rotativo", "Envejecer el hardware", "Cambiar las contraseñas"], "q": "El «aging» de port security sirve para…"}], "sub": "Quién puede conectarse a cada puerto y qué pasa si no", "title": "Seguridad L2: port security"}];
+var TOTQ=TOPICS.reduce(function(a,t){return a+t.qs.length},0);
+
+var state={best:{},done:{},cur:-1,idx:0,score:0,answered:false};
+var LETTERS=["A","B","C","D"];
+function $(id){return document.getElementById(id)}
+function show(view){
+  ["view-menu","view-quiz","view-result"].forEach(function(v){$(v).classList.remove("active")});
+  $(view).classList.add("active");
+  window.scrollTo(0,0);
+}
+function renderMenu(){
+  var grid=$("topic-grid");grid.innerHTML="";
+  var totalHits=0,doneCount=0;
+  TOPICS.forEach(function(t,i){
+    var best=state.best[i];var done=state.done[i];
+    if(typeof best==="number")totalHits+=best;
+    if(done)doneCount++;
+    var btn=document.createElement("button");btn.type="button";btn.className="topic-card";
+    var status;
+    if(done&&typeof best==="number"){
+      status='<span class="badge done">✓ Completado · '+best+'/9</span><span class="mini-bar"><i style="width:'+Math.round(best/9*100)+'%"></i></span>';
+    }else{
+      status='<span class="badge">Sin empezar · 9 preguntas</span>';
+    }
+    btn.innerHTML='<span class="topic-num">'+t.id+'</span><span class="topic-body"><h3>'+t.title+'</h3><p>'+t.sub+'</p><span class="topic-status">'+status+'</span></span><span class="topic-arrow">›</span>';
+    btn.addEventListener("click",function(){startQuiz(i)});
+    grid.appendChild(btn);
+  });
+  $("total-hits").textContent=totalHits+" / "+TOTQ;
+  $("total-pct").textContent=Math.round(totalHits/TOTQ*100)+"%";
+  $("total-bar").style.width=(totalHits/TOTQ*100)+"%";
+  $("total-label").textContent=doneCount+" de 11 temas completados";
+}
+function startQuiz(i){
+  state.cur=i;state.idx=0;state.score=0;state.answered=false;
+  var t=TOPICS[i];
+  $("quiz-code").textContent=t.id;
+  $("quiz-title").textContent=t.title;
+  show("view-quiz");
+  renderQuestion();
+}
+function renderQuestion(){
+  var t=TOPICS[state.cur];var item=t.qs[state.idx];
+  state.answered=false;
+  $("q-progress").textContent="Pregunta "+(state.idx+1)+" de 9";
+  $("q-score").textContent="Aciertos: "+state.score;
+  $("q-bar").style.width=((state.idx)/9*100)+"%";
+  $("q-text").textContent=item.q;
+  var box=$("q-opts");box.innerHTML="";
+  item.o.forEach(function(opt,oi){
+    var b=document.createElement("button");b.type="button";b.className="opt";
+    b.innerHTML='<span class="letter">'+LETTERS[oi]+'</span><span>'+opt+'</span>';
+    b.addEventListener("click",function(){answer(oi)});
+    box.appendChild(b);
+  });
+  $("q-feedback").className="feedback";
+  $("btn-next").style.display="none";
+}
+function answer(oi){
+  if(state.answered)return;
+  state.answered=true;
+  var t=TOPICS[state.cur];var item=t.qs[state.idx];
+  var ok=(oi===item.c);
+  if(ok)state.score++;
+  var btns=$("q-opts").children;
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled=true;
+    if(k===item.c)btns[k].classList.add("correct");
+    else if(k===oi)btns[k].classList.add("wrong");
+    else btns[k].classList.add("dim");
+  }
+  var fb=$("q-feedback");fb.classList.add("show");fb.classList.add(ok?"ok":"bad");
+  $("q-verdict").textContent=ok?"✓ ¡Correcto!":"✗ Incorrecto — la correcta es "+LETTERS[item.c];
+  $("q-exp").textContent=item.e;
+  $("q-score").textContent="Aciertos: "+state.score;
+  $("q-bar").style.width=((state.idx+1)/9*100)+"%";
+  var nb=$("btn-next");
+  nb.textContent=(state.idx===8)?"Ver resultado →":"Siguiente →";
+  nb.style.display="inline-block";
+  nb.focus();
+}
+function nextQuestion(){
+  if(state.idx<8){state.idx++;renderQuestion();}
+  else{finishQuiz();}
+}
+function finishQuiz(){
+  var i=state.cur;var s=state.score;
+  if(typeof state.best[i]!=="number"||s>state.best[i])state.best[i]=s;
+  state.done[i]=true;
+  var t=TOPICS[i];
+  $("result-code").textContent="TEMA "+t.id+" · "+t.title.toUpperCase();
+  $("result-score").textContent=s;
+  var msg,detail,stars;
+  if(s===9){msg="🏆 ¡Dominio total!";detail="Sacaste 9 de 9 en "+t.title+". Este tema ya es tuyo: pasa al siguiente.";stars="★★★";}
+  else if(s>=7){msg="¡Muy bien! Casi perfecto.";detail="Con "+s+" de 9 ya dominas "+t.title+". Repasa las explicaciones de las que fallaste y quedas listo.";stars="★★☆";}
+  else if(s>=5){msg="Vas bien, pero toca repasar.";detail="Con "+s+" de 9, repasa este tema con el video de la serie y vuelve a intentarlo: las explicaciones de cada pregunta son tu guía.";stars="★☆☆";}
+  else{msg="A volver a ver el video.";detail="Con "+s+" de 9, lo mejor es volver a ver el video de "+t.title+" de la serie CCNA 2027 y reintentar el examen con calma.";stars="☆☆☆";}
+  $("result-stars").textContent=stars;
+  $("result-msg").textContent=msg;
+  $("result-detail").textContent=detail;
+  show("view-result");
+}
+$("btn-next").addEventListener("click",nextQuestion);
+$("btn-back").addEventListener("click",function(){renderMenu();show("view-menu")});
+$("btn-menu2").addEventListener("click",function(){renderMenu();show("view-menu")});
+$("btn-retry").addEventListener("click",function(){startQuiz(state.cur)});
+renderMenu();
+</script>
+</body>
+</html>

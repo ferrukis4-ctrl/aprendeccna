@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>CCNA 2027 · Exámenes interactivos — Dominio 3.0</title>
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0e1830; --card:#111c33; --card2:#152442; --line:#1e3a5f; --line2:#2a4d7a;
+  --sky:#38bdf8; --sky2:#7dd3fc; --text:#e8f1fc; --muted:#9db4d0; --muted2:#6f87a8;
+  --green:#22c55e; --green-bg:rgba(34,197,94,.14); --red:#f87171; --red-bg:rgba(239,68,68,.14);
+  --amber:#fbbf24;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:36px 36px;z-index:0}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:20px 16px 40px}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* Hero */
+.hero{padding:10px 2px 18px}
+.hero .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);border:1px solid var(--line2);background:rgba(56,189,248,.08);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:2rem;line-height:1.12;margin:14px 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--sky)}
+.hero p{color:var(--muted);margin:0;max-width:62ch;font-size:1rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:.85rem;color:var(--sky2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:600}
+
+/* Total progress */
+.total-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;margin:6px 0 20px}
+.total-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.total-top strong{font-size:1rem}
+.total-top span{color:var(--muted);font-size:.92rem}
+.bar{height:12px;background:#0a1526;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#0284c7,var(--sky));border-radius:999px;transition:width .4s ease}
+.total-nums{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.92rem}
+.total-nums b{color:var(--text)}
+
+/* Topic grid */
+.section-title{font-size:1.15rem;margin:22px 0 4px;font-weight:800}
+.section-sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.topic-card{text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text);display:flex;gap:14px;align-items:flex-start;min-height:44px;transition:border-color .15s,background .15s}
+.topic-card:hover{border-color:var(--sky);background:var(--card2)}
+.topic-num{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:#0a1a33;border:1px solid var(--line2);color:var(--sky);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.topic-body{flex:1;min-width:0}
+.topic-body h3{margin:0 0 3px;font-size:1.02rem;line-height:1.3}
+.topic-body p{margin:0;color:var(--muted);font-size:.9rem}
+.topic-status{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700}
+.badge{border-radius:999px;padding:4px 10px;font-size:.78rem;border:1px solid var(--line2);color:var(--muted)}
+.badge.done{color:#052e16;background:var(--green);border-color:var(--green)}
+.badge.part{color:#082f49;background:var(--sky);border-color:var(--sky)}
+.mini-bar{flex:1;height:7px;background:#0a1526;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.mini-bar>i{display:block;height:100%;background:var(--sky)}
+.topic-arrow{flex:0 0 auto;color:var(--sky);font-size:1.3rem;font-weight:800;align-self:center}
+
+/* Quiz */
+.view{display:none}
+.view.active{display:block}
+.quiz-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back-btn{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;min-height:44px;font-size:.95rem}
+.quiz-head .qcode{font-family:ui-monospace,Menlo,monospace;color:var(--sky);font-weight:800}
+.quiz-head h2{font-size:1.15rem;margin:0;line-height:1.3}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem;font-weight:700;flex-wrap:wrap}
+.qmeta .score-live{color:var(--sky2)}
+.qtext{font-size:1.18rem;line-height:1.45;font-weight:700;margin:12px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#0d1930;border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px;font-size:1rem;line-height:1.45;min-height:52px}
+.opt .letter{flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:#13294d;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--sky);font-size:.9rem;margin-top:1px}
+.opt:not(:disabled):hover{border-color:var(--sky)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{border-color:var(--green);background:var(--green-bg)}
+.opt.correct .letter{background:var(--green);color:#052e16;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-bg)}
+.opt.wrong .letter{background:var(--red);color:#450a0a;border-color:var(--red)}
+.opt.dim{opacity:.55}
+.feedback{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-bg);border-color:var(--green)}
+.feedback.bad{background:var(--red-bg);border-color:#b91c1c}
+.feedback .verdict{font-weight:800;font-size:1.02rem;margin:0 0 4px}
+.feedback.ok .verdict{color:#4ade80}
+.feedback.bad .verdict{color:#fca5a5}
+.feedback p{margin:0;color:var(--text);font-size:.97rem}
+.next-row{margin-top:16px;display:flex;justify-content:flex-end}
+.primary-btn{background:var(--sky);color:#082f49;border:none;border-radius:12px;padding:13px 22px;font-weight:800;font-size:1rem;min-height:48px}
+.primary-btn:hover{background:var(--sky2)}
+.ghost-btn{background:transparent;color:var(--sky2);border:1px solid var(--line2);border-radius:12px;padding:12px 20px;font-weight:700;font-size:1rem;min-height:48px}
+
+/* Result */
+.result-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center}
+.result-score{font-size:3.2rem;font-weight:900;line-height:1;color:var(--sky)}
+.result-score small{font-size:1.3rem;color:var(--muted)}
+.result-msg{font-size:1.2rem;font-weight:800;margin:12px 0 6px}
+.result-detail{color:var(--muted);margin:0 auto;max-width:52ch}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.stars{font-size:1.4rem;letter-spacing:.2em;color:var(--amber);margin-top:6px;min-height:1.4em}
+
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted2);font-size:.88rem;text-align:center}
+.howto{background:rgba(56,189,248,.06);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.howto strong{color:var(--text)}
+@media(max-width:420px){.hero h1{font-size:1.7rem}.qtext{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MENU VIEW -->
+  <section id="view-menu" class="view active">
+    <div class="hero">
+      <span class="kicker">CCNA 2027 · 200-301 v1.1</span>
+      <h1>Exámenes de práctica<br><span>Dominio 3.0</span></h1>
+      <p>IP Routing. Diez exámenes cortos, uno por tema de la serie: tabla de rutas, rutas estáticas, OSPF y FHRP. Tocas una respuesta y al instante sabes si acertaste y por qué.</p>
+      <div class="meta">
+        <span class="chip">10 temas</span>
+        <span class="chip">90 preguntas</span>
+        <span class="chip">9 por examen</span>
+        <span class="chip">Retroalimentación inmediata</span>
+      </div>
+    </div>
+
+    <div class="total-card" aria-label="Progreso total">
+      <div class="total-top"><strong>Tu progreso en el Dominio 3</strong><span id="total-label">0 de 10 temas completados</span></div>
+      <div class="bar"><i id="total-bar"></i></div>
+      <div class="total-nums">
+        <span>Aciertos: <b id="total-hits">0 / 90</b></span>
+        <span>Avance: <b id="total-pct">0%</b></span>
+      </div>
+    </div>
+
+    <div class="howto"><strong>Cómo funciona:</strong> entra a un tema, responde pregunta por pregunta y lee la explicación de cada respuesta. Al final ves tu resultado y puedes reintentar. Tu avance se guarda solo mientras tengas abierta esta página.</div>
+
+    <h2 class="section-title">Elige un tema</h2>
+    <p class="section-sub">En el orden de la serie de videos: del 3.1 al 3.4, con las rutas estáticas y OSPF divididos por subtemas.</p>
+    <div class="grid" id="topic-grid"></div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view" aria-live="polite">
+    <div class="quiz-head">
+      <button class="back-btn" id="btn-back" type="button">← Menú</button>
+      <span class="qcode" id="quiz-code">1.1</span>
+      <h2 id="quiz-title">Tema</h2>
+    </div>
+    <div class="qcard">
+      <div class="qmeta"><span id="q-progress">Pregunta 1 de 9</span><span class="score-live" id="q-score">Aciertos: 0</span></div>
+      <div class="bar" style="margin-top:10px"><i id="q-bar"></i></div>
+      <p class="qtext" id="q-text"></p>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback">
+        <p class="verdict" id="q-verdict"></p>
+        <p id="q-exp"></p>
+      </div>
+      <div class="next-row"><button class="primary-btn" id="btn-next" type="button" style="display:none">Siguiente →</button></div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="view-result" class="view">
+    <div class="result-card">
+      <div style="color:var(--sky);font-weight:800;letter-spacing:.1em;font-size:.85rem" id="result-code">TEMA 1.1</div>
+      <div class="stars" id="result-stars" aria-hidden="true"></div>
+      <div class="result-score"><span id="result-score">0</span><small> / 9</small></div>
+      <p class="result-msg" id="result-msg"></p>
+      <p class="result-detail" id="result-detail"></p>
+      <div class="result-actions">
+        <button class="primary-btn" id="btn-retry" type="button">↻ Reintentar tema</button>
+        <button class="ghost-btn" id="btn-menu2" type="button">Volver al menú</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Serie CCNA 2027 de Fernando · Material de práctica, no es el examen oficial de Cisco.</footer>
+</div>
+
+<script>
+var TOPICS=[{"id": "3.1", "qs": [{"c": 2, "e": "Los códigos: C = conectada, L = local, S = estática, O = OSPF, D = EIGRP, R = RIP, B = BGP.", "o": ["Una subred resumida", "Una ruta directamente conectada", "Una ruta estática", "Una ruta aprendida por OSPF"], "q": "En 'show ip route', la letra «S» al inicio de una línea indica…"}, {"c": 2, "e": "La AD mide qué tanto confía el router en quien le contó la ruta: entre fuentes distintas para el mismo prefijo, gana la AD menor.", "o": ["El costo calculado por OSPF", "La velocidad del enlace de salida", "La confiabilidad que el router asigna a la fuente de la ruta", "El número de saltos hasta la red"], "q": "¿Qué es la distancia administrativa (AD)?"}, {"c": 1, "e": "De memoria: conectada 0, estática 1, eBGP 20, EIGRP interno 90, OSPF 110, RIP 120, iBGP 200.", "o": ["Conectada 1, estática 0, OSPF 90", "Conectada 0, estática 1, OSPF 110", "OSPF 1, estática 110, RIP 0", "EIGRP 110, OSPF 90, conectada 5"], "q": "Valores de AD correctos:"}, {"c": 2, "e": "Orden de decisión: prefijo más específico, luego AD menor (entre protocolos), luego métrica menor (dentro del mismo protocolo).", "o": ["Para identificar al administrador", "Para elegir entre protocolos distintos", "Para elegir entre rutas del MISMO protocolo hacia el mismo prefijo", "Para ordenar las interfaces"], "q": "¿Para qué sirve la métrica?"}, {"c": 3, "e": "El longest prefix match manda: /25 es más específica que /24, y eso se evalúa antes que la AD y la métrica.", "o": ["La de OSPF, por ser dinámica", "La de menor métrica", "Ninguna, hay conflicto", "La /25: gana la coincidencia de prefijo más larga, antes que la AD"], "q": "Hay una ruta /24 por OSPF y una /25 estática que cubren la misma IP destino. ¿Cuál se usa?"}, {"c": 1, "e": "La ruta 0.0.0.0/0 es la de último recurso: se usa solo cuando ninguna ruta específica coincide con el destino.", "o": ["0.0.0.0 es una red conectada", "Existe una ruta default (de último recurso) instalada", "El gateway está caído", "El router no tiene rutas"], "q": "La línea «Gateway of last resort is 192.168.1.1 to network 0.0.0.0» significa que…"}, {"c": 1, "e": "O = misma área, O IA = interárea, O E1/O E2 = externas redistribuidas.", "o": ["Inalcanzable", "Interárea (de otra área, vía un ABR)", "Interna de la misma área", "Externa redistribuida"], "q": "En la salida, «O IA 10.2.0.0/16» indica una ruta OSPF…"}, {"c": 2, "e": "Sin next-hop alcanzable no hay instalación: el router debe poder resolver por dónde salir.", "o": ["El router tiene poca memoria", "El hostname es muy largo", "El siguiente salto (next-hop) no es alcanzable por ninguna ruta conectada", "La interfaz tiene descripción"], "q": "Una ruta aprendida no se instala en la tabla. Causa típica:"}, {"c": 2, "e": "Mismo protocolo y misma AD: decide la métrica. En OSPF la métrica es el costo acumulado según el ancho de banda.", "o": ["La de costo 35", "La aprendida primero", "La de costo 20 (métrica menor)", "Ambas siempre"], "q": "Dos rutas OSPF al mismo prefijo con AD 110: una con costo 20 y otra con costo 35. ¿Cuál se instala?"}], "sub": "Protocolo, prefijo/máscara, AD, métrica y ruta default", "title": "Interpretar la tabla de rutas"}, {"id": "3.2a", "qs": [{"c": 2, "e": "Red 0.0.0.0 con máscara 0.0.0.0 significa «todo lo que no conozco».", "o": ["ip route 255.255.255.255 0.0.0.0 192.168.1.1", "ip route default 192.168.1.1", "ip route 0.0.0.0 0.0.0.0 192.168.1.1", "ip default-route 0.0.0.0"], "q": "¿Cuál es la sintaxis de una ruta estática default?"}, {"c": 2, "e": "La red stub tiene una sola salida: todo lo desconocido va por la default hacia el siguiente salto.", "o": ["Entre dos routers OSPF del área 0", "En el core de un ISP", "En una red stub o en el router de borde hacia Internet", "Nunca se usa en producción"], "q": "¿Dónde es típica una ruta estática default?"}, {"c": 2, "e": "S = estática y el asterisco la marca como candidata a ruta por defecto (gateway of last resort).", "o": ["C*", "O*", "S*", "D*"], "q": "En 'show ip route', la ruta default estática aparece como…"}, {"c": 0, "e": "La default es el último recurso: solo se usa cuando nada más específico coincide.", "o": ["Por la /24: la coincidencia más específica gana sobre la default", "Por ambas", "Se descarta", "Por la default"], "q": "Un paquete coincide con una ruta específica /24 y también con la default. ¿Por cuál sale?"}, {"c": 2, "e": "En medios multiacceso conviene indicar la IP del siguiente salto; la interfaz sola funciona bien en enlaces seriales punto a punto.", "o": ["Porque la interfaz no acepta rutas", "Porque el next-hop cifra el tráfico", "Porque con solo interfaz el router haría ARP por cada destino (proxy ARP) y crece la tabla ARP", "Porque Ethernet no soporta rutas estáticas"], "q": "En un enlace Ethernet, ¿por qué se prefiere next-hop en vez de solo la interfaz de salida en la ruta default?"}, {"c": 2, "e": "Estática = AD 1, justo después de las directamente conectadas (0).", "o": ["Depende del next-hop", "110", "1", "0"], "q": "¿Cuál es la AD por defecto de una ruta estática?"}, {"c": 0, "e": "Si el camino muere, la ruta se retira (salvo que se haya configurado con la palabra «permanent»).", "o": ["Se retira de la tabla de rutas", "Se queda instalada para siempre", "Cambia su AD a 255", "Se convierte en ruta conectada"], "q": "La interfaz de salida de la ruta default se cae. ¿Qué pasa con la ruta?"}, {"c": 3, "e": "Bajo «router ospf» se usa «default-information originate» para anunciar la default a los demás routers del dominio.", "o": ["ip ospf default enable", "redistribute default", "network 0.0.0.0", "default-information originate"], "q": "¿Qué comando propaga la ruta default dentro de OSPF?"}, {"c": 1, "e": "Es la ruta que se usa cuando ninguna otra coincide: literalmente, el último recurso.", "o": ["Ruta resumen", "Ruta de último recurso (last resort)", "Ruta flotante", "Ruta anfitriona"], "q": "La ruta default también se conoce como…"}], "sub": "La ruta de último recurso: 0.0.0.0/0 hacia la salida", "title": "Ruta estática default"}, {"id": "3.2b", "qs": [{"c": 3, "e": "Formato: ip route <red destino> <máscara> <siguiente salto o interfaz de salida>.", "o": ["ip network 10.1.2.0 via 192.168.1.2", "route add 10.1.2.0 192.168.1.2", "ip route 192.168.1.2 255.255.255.0 10.1.2.0", "ip route 10.1.2.0 255.255.255.0 192.168.1.2"], "q": "Para alcanzar la red 10.1.2.0/24 vía 192.168.1.2, el comando es…"}, {"c": 3, "e": "En punto a punto solo hay un posible receptor, así que basta la interfaz; en Ethernet multiacceso conviene el next-hop.", "o": ["No se pueden poner estáticas en seriales", "Indicar la dirección MAC", "Solo con nombre de host", "Indicar únicamente la interfaz de salida (ej. Serial0/0/0)"], "q": "En un enlace serial punto a punto, ¿qué forma de ruta estática es válida y simple?"}, {"c": 0, "e": "El router resuelve el next-hop contra su propia tabla; si no lo alcanza, la ruta no se instala.", "o": ["El next-hop no se puede resolver con ninguna ruta existente", "La máscara de la ruta es /32", "La ruta es demasiado específica", "El comando se escribió en modo usuario"], "q": "Configuras la ruta pero no aparece en 'show ip route'. Primera sospecha:"}, {"c": 3, "e": "«show ip route <red>» muestra si la ruta está instalada, su AD, métrica y por dónde sale.", "o": ["show route all", "show running-config | include ospf", "show ip interface brief", "show ip route 10.1.2.0"], "q": "¿Qué comando verifica una ruta concreta y su siguiente salto?"}, {"c": 3, "e": "Sin «permanent», la ruta desaparece cuando su interfaz cae; con ella, se queda instalada.", "o": ["La cifra", "La convierte en dinámica", "Le baja la AD a 0", "La mantiene en la tabla aunque la interfaz de salida se caiga"], "q": "¿Qué hace la palabra «permanent» en una ruta estática?"}, {"c": 0, "e": "Estática = simple, predecible y sin sobrecarga; si el camino cambia, hay que editarla a mano.", "o": ["Control total y cero tráfico de protocolo; desventaja: no se adapta a fallas", "Consume más CPU", "Aprende redes nuevas automáticamente", "Se adapta sola a los cambios"], "q": "Ventaja principal de una ruta estática frente a un protocolo dinámico:"}, {"c": 1, "e": "Resumir reduce el tamaño de la tabla: varias /24 pueden anunciarse como una /22 si son contiguas y alineadas.", "o": ["Ruta recursiva", "Ruta resumen (supernet)", "Ruta anfitriona", "Ruta flotante"], "q": "Una ruta estática que resume varias subredes contiguas en un solo prefijo más corto se llama…"}, {"c": 1, "e": "Un prefijo más amplio de lo debido captura destinos ajenos y los manda por el camino incorrecto.", "o": ["Ninguno", "La ruta cubre redes que no debía y puede desviar tráfico equivocado", "La ruta se vuelve dinámica", "El router se reinicia"], "q": "Si la máscara de la ruta estática se escribe mal (ej. /16 en vez de /24), el riesgo es…"}, {"c": 2, "e": "Sigue siendo estática: AD 1 (históricamente, con solo interfaz en multiacceso el IOS puede tratarla como conectada en la resolución, pero su AD configurada es 1).", "o": ["0", "90", "1", "110"], "q": "¿Qué AD tiene una ruta estática configurada solo con interfaz de salida en Ethernet?"}], "sub": "Alcanzar una red completa con un solo comando", "title": "Ruta estática de red"}, {"id": "3.2c", "qs": [{"c": 3, "e": "/32 = un único host: la coincidencia más específica posible en IPv4.", "o": ["255.255.255.0", "0.0.0.0", "255.255.0.0", "255.255.255.255 (/32)"], "q": "Una ruta estática de host usa la máscara…"}, {"c": 3, "e": "Ejemplo clásico: el servidor de gestión o de respaldos debe salir siempre por un enlace determinado.", "o": ["Para resumir redes", "Para reemplazar al DNS", "Para crear la ruta default", "Para forzar que un servidor concreto se alcance por un camino específico"], "q": "¿Para qué se usa típicamente una ruta de host?"}, {"c": 3, "e": "El longest prefix match se decide antes que AD y métrica: /32 vence a /24.", "o": ["Se balancea entre ambas", "Por la /24", "Por la de menor AD sin importar el prefijo", "Por la /32: gana el prefijo más largo"], "q": "Un paquete va a 10.1.2.50. Existe una ruta de red /24 por la izquierda y una de host /32 por la derecha. ¿Por dónde sale?"}, {"c": 0, "e": "Red = la IP del host y máscara 255.255.255.255: eso es una ruta /32.", "o": ["ip route 172.16.5.10 255.255.255.255 192.168.1.2", "ip route 172.16.5.10 255.255.255.0 192.168.1.2", "ip host-route 172.16.5.10 192.168.1.2", "ip route host 172.16.5.10 via 192.168.1.2"], "q": "Sintaxis correcta de ruta de host hacia 172.16.5.10 vía 192.168.1.2:"}, {"c": 2, "e": "Por cada IP de interfaz existe su ruta conectada (C, la red) y su ruta local (L, el /32 exacto del router).", "o": ["La ruta default", "Una ruta con pérdida (loss)", "Una ruta de host /32 hacia la propia IP de una interfaz del router", "Una ruta aprendida por LLDP"], "q": "En la tabla de rutas, la entrada «L» (local) es…"}, {"c": 3, "e": "Las rutas manuales no se enteran de los cambios: lo que no se mantiene, se pudre.", "o": ["Desactivan OSPF", "Duplican el ancho de banda", "Ninguno, se borran solas", "Si el servidor cambia de IP o de ubicación, la ruta obsoleta desvía o rompe su tráfico"], "q": "Riesgo de mantener rutas de host viejas:"}, {"c": 0, "e": "Se instala como S con prefijo /32: inconfundible.", "o": ["S 172.16.5.10/32 vía el next-hop indicado", "S* 0.0.0.0/0", "C 172.16.5.10/24", "O 172.16.5.10/8"], "q": "¿Qué se ve en 'show ip route' para una ruta de host estática?"}, {"c": 3, "e": "Entre /0 y /32 no hay duda: manda la coincidencia más larga, la del host.", "o": ["La default, por ser la primera", "La que tenga más tiempo configurada", "Ninguna, se anulan", "La de host: /32 es más específica que /0"], "q": "¿Puede una ruta de host apuntar a un destino que también cubre la ruta default? ¿Cuál manda?"}, {"c": 0, "e": "Forzar un camino permite aislar si la falla está en la ruta habitual o en el destino.", "o": ["Comprobar si un destino responde forzando un camino alterno concreto", "Apagar interfaces remotas", "Cambiar la MAC del servidor", "Medir el ancho de banda"], "q": "Uso válido de una ruta de host en troubleshooting:"}], "sub": "Prefijo /32: un solo destino, camino obligado", "title": "Ruta estática de host"}, {"id": "3.2d", "qs": [{"c": 1, "e": "«Flota» por encima: mientras la ruta buena (AD menor) exista, la flotante ni se instala.", "o": ["Una ruta que cambia sola de next-hop", "Una estática con AD mayor que la ruta principal, que solo aparece cuando la principal desaparece", "Una ruta que flota entre VLAN", "Una ruta sin máscara"], "q": "Una ruta estática flotante es…"}, {"c": 0, "e": "Debe ser MAYOR que 110 para quedar en espera: 115 funciona. Con 110 empataría y con menos, desplazaría a OSPF.", "o": ["115", "1", "90", "110"], "q": "La ruta principal es OSPF (AD 110). ¿Qué AD sirve para una flotante de respaldo?"}, {"c": 0, "e": "El último parámetro sobreescribe la AD por defecto (1) de la ruta estática.", "o": ["La distancia administrativa de esa ruta (200)", "El puerto TCP", "El costo OSPF", "El número de saltos"], "q": "El número al final de «ip route 10.0.0.0 255.0.0.0 192.168.2.1 200» es…"}, {"c": 3, "e": "Solo entra a la tabla cuando la principal se retira; por eso hay que verificarla con «show ip route» tras simular la falla.", "o": ["Reemplaza a la principal cada hora", "Se ve en 'show ip route' con una F", "Se anuncia a los vecinos", "No está instalada en la tabla de rutas"], "q": "Mientras la ruta principal está activa, la flotante…"}, {"c": 0, "e": "Es el plan B clásico: barato y simple para sitios con un enlace principal y uno de emergencia.", "o": ["Respaldo por un enlace secundario (ej. LTE o un segundo ISP) si cae el principal", "Alcanzar un solo host", "Balancear carga 50/50", "Resumir subredes"], "q": "Uso típico de una ruta flotante:"}, {"c": 1, "e": "Para flotar, su AD debe ser estrictamente mayor; si empata, compite de igual a igual.", "o": ["Funciona igual de bien", "Puede instalarse junto a la principal o desplazarla: ya no es un respaldo en espera", "Se borra automáticamente", "Su AD sube sola a 255"], "q": "Si la flotante se configura con la misma AD que la ruta principal dinámica…"}, {"c": 3, "e": "Cada caída instala el respaldo y cada regreso lo quita: conviene resolver el parpadeo, no solo flotar.", "o": ["Nada, la flotante ignora los parpadeos", "La flotante se vuelve permanente", "OSPF se apaga", "La tabla cambia constantemente entre ruta principal y respaldo (inestabilidad)"], "q": "El enlace principal «parpadea» (cae y vuelve cada minuto). Con una flotante, el efecto es…"}, {"c": 2, "e": "La default flotante solo aparecerá si su AD supera a la de la ruta que respalda.", "o": ["Menor que 110", "Exactamente 0", "Mayor que 110", "Igual a 1"], "q": "Para respaldar una ruta default de OSPF con una flotante estática, su AD debe ser…"}, {"c": 1, "e": "Un respaldo no probado no es respaldo: se valida instalándose al caer la principal.", "o": ["Nada, no se puede probar", "Simular la caída (ej. apagar la interfaz principal en ventana de mantenimiento) y ver que la flotante se instala", "Preguntarle al ISP", "Revisar el LED del switch"], "q": "¿Qué comprueba que la flotante funciona ANTES de que ocurra la falla real?"}], "sub": "El respaldo silencioso: AD alta y a esperar", "title": "Ruta estática flotante"}, {"id": "3.3a", "qs": [{"c": 0, "e": "Si difieren el área, la máscara, los temporizadores o la autenticación, los hello se descartan y no hay vecindad.", "o": ["Área, subred/máscara, temporizadores hello/dead y autenticación", "La dirección MAC", "El hostname y la versión de IOS", "El número de interfaces"], "q": "¿Qué debe coincidir entre dos routers para que formen adyacencia OSPF?"}, {"c": 1, "e": "Regla de 4: el dead interval es cuatro veces el hello (10/40). En enlaces NBMA clásicos eran 30/120.", "o": ["Hello 30 s, dead 120 s", "Hello 10 s, dead 40 s", "Hello 1 s, dead 4 s", "Hello 5 s, dead 20 s"], "q": "Valores por defecto de los temporizadores OSPF en redes broadcast:"}, {"c": 0, "e": "En ExStart se negocian los paquetes DBD; si los MTU no coinciden, el intercambio se traba ahí.", "o": ["MTU distinto en la interfaz de cada extremo (falla el intercambio DBD)", "Prioridad OSPF en 0", "Áreas distintas", "El RID es muy bajo"], "q": "Un vecino se queda atascado en estado ExStart. Causa clásica:"}, {"c": 1, "e": "Los DROther solo llegan a Full con el DR y el BDR; entre ellos, 2-Way es el estado normal y sano.", "o": ["ExStart", "2-Way", "Full", "Down"], "q": "En una red broadcast, dos routers DROther entre sí se quedan en estado…"}, {"c": 3, "e": "«show ip ospf neighbor» lista RID, prioridad, estado, dead time e interfaz de cada vecino.", "o": ["show ospf database", "show ip protocols neighbors", "show ip route ospf", "show ip ospf neighbor"], "q": "¿Qué comando muestra los vecinos OSPF y su estado?"}, {"c": 1, "e": "Los hello y actualizaciones van al .5; los DROther reportan al DR/BDR en el .6.", "o": ["224.0.0.1 y 224.0.0.2", "224.0.0.5 (todos los routers OSPF) y 224.0.0.6 (DR/BDR)", "224.0.0.9 y 224.0.0.10", "239.0.0.5 y 239.0.0.6"], "q": "¿A qué direcciones multicast envía OSPF sus mensajes?"}, {"c": 0, "e": "El hello es el latido: descubre vecinos, verifica que sigan vivos y valida que los parámetros coincidan.", "o": ["Descubrir y mantener vecinos, y anunciar parámetros del enlace", "Cifrar la adyacencia", "Llevar las rutas completas", "Asignar direcciones IP"], "q": "El paquete Hello de OSPF sirve para…"}, {"c": 2, "e": "Si un vecino no llega a Full, el estado donde se detuvo te dice qué revisar (2-Way, ExStart, etc.).", "o": ["Init → Full → Loading → Down", "Full → Exchange → Init → Down", "Down → Init → 2-Way → ExStart → Exchange → Loading → Full", "2-Way → Down → Full → Exchange"], "q": "Orden correcto de los estados de adyacencia OSPF:"}, {"c": 3, "e": "OSPF valida que ambos extremos vean la misma subred; máscaras distintas = hello rechazado.", "o": ["Forman adyacencia sin problema", "OSPF ajusta la máscara solo", "Forman adyacencia pero sin rutas", "No forman adyacencia: la máscara debe coincidir en el segmento"], "q": "Dos routers en la misma VLAN pero con máscaras /24 y /25 configuradas en el enlace:"}], "sub": "Hello, estados de vecindad y requisitos para ser vecinos", "title": "OSPF: adyacencias de vecinos"}, {"id": "3.3b", "qs": [{"c": 3, "e": "Sin segmento multiacceso no hace falta árbitro: la adyacencia es directa entre los dos extremos.", "o": ["Usa RIP en su lugar", "No forma adyacencias", "Elige DR y BDR igualmente", "No elige DR/BDR: solo hay un vecino posible"], "q": "En un enlace punto a punto, OSPF…"}, {"c": 3, "e": "Al no haber DR de por medio, los dos routers intercambian su base completa y quedan en Full.", "o": ["2-Way permanente", "Loading eterno", "Init", "Full con el único vecino"], "q": "En punto a punto, la adyacencia llega a estado…"}, {"c": 2, "e": "El serial clásico arranca como point-to-point; una Ethernet arranca como broadcast aunque solo tenga dos routers.", "o": ["NBMA", "Broadcast", "Point-to-point", "Point-to-multipoint"], "q": "Tipo de red OSPF por defecto en una interfaz serial punto a punto:"}, {"c": 0, "e": "Menos ceremonia = convergencia más rápida y adyacencia Full directa, sin esperar elecciones.", "o": ["Para evitar la elección DR/BDR y acelerar la convergencia", "Para cambiar el área", "Para duplicar el costo", "Para apagar OSPF"], "q": "¿Para qué se fuerza «ip ospf network point-to-point» en una Ethernet con solo dos routers?"}, {"c": 1, "e": "El tipo de red debe coincidir en ambos extremos; la mezcla es una causa clásica de adyacencias raras.", "o": ["Ninguno", "Timers y comportamiento distintos: pueden no formar adyacencia o no compartir rutas correctamente", "Se duplica el ancho de banda", "Cambia el RID solo"], "q": "Un extremo quedó como broadcast y el otro como point-to-point. Riesgo:"}, {"c": 3, "e": "El .6 solo lo escuchan DR y BDR en redes multiacceso; en p2p todo va al .5.", "o": ["255.255.255.255", "La IP del DR", "224.0.0.6", "224.0.0.5"], "q": "En punto a punto, los hello se envían a…"}, {"c": 1, "e": "Costo = ancho de banda de referencia / bandwidth de la interfaz; enlaces más rápidos, costo menor.", "o": ["La longitud del cable", "El ancho de banda de la interfaz (bandwidth)", "La prioridad del DR", "El número de routers"], "q": "El costo OSPF de un enlace se calcula según…"}, {"c": 1, "e": "Igual que en broadcast: 10/40. (Los 30/120 eran de NBMA tipo Frame Relay.)", "o": ["Sin hello, es estático", "Hello 10 s, dead 40 s", "Hello 5 s, dead 15 s", "Hello 30 s, dead 120 s"], "q": "Temporizadores por defecto en un enlace punto a punto:"}, {"c": 2, "e": "En p2p no hay broadcast que proteger: /31 (RFC 3021) usa las dos direcciones para los extremos.", "o": ["Elimina los hello", "Hace innecesario el RID", "Ahorra direcciones: no se desperdician red ni broadcast", "Duplica la velocidad"], "q": "Ventaja de usar /31 en enlaces punto a punto:"}], "sub": "Sin DR ni BDR: adyacencia directa y rápida", "title": "OSPF: redes punto a punto"}, {"id": "3.3c", "qs": [{"c": 1, "e": "Primero manda la prioridad (ip ospf priority); el RID solo desempata.", "o": ["El primer router que se enciende, siempre", "Mayor prioridad OSPF; en empate, mayor Router ID", "El de menor dirección MAC", "El de menor costo acumulado"], "q": "¿Cómo se elige al DR en un segmento broadcast?"}, {"c": 3, "e": "Prioridad 0 = inelegible: útil para que un router débil nunca sea el árbitro del segmento.", "o": ["Gana por tener el número menor", "Es siempre el DR", "Apaga su adyacencia", "Nunca puede ser DR ni BDR (queda como DROther)"], "q": "Un router con prioridad OSPF 0…"}, {"c": 1, "e": "Regla famosa: OSPF no desplaza. El «mejor» router solo gana si hay una elección nueva (caída del DR/BDR).", "o": ["Se eligen dos DR", "Nada: la elección OSPF no es preemptiva; el DR se queda hasta que caiga", "El nuevo desplaza al DR de inmediato", "El segmento se reinicia"], "q": "El DR actual tiene prioridad 1. Se enciende un router nuevo con prioridad 200. ¿Qué pasa?"}, {"c": 3, "e": "Los DROther hablan al .6 (solo DR/BDR escuchan) y el DR reenvía a todos en el .5.", "o": ["239.255.0.1", "224.0.0.5", "224.0.0.2", "224.0.0.6"], "q": "¿A qué multicast envían los DROther sus actualizaciones para el DR y el BDR?"}, {"c": 0, "e": "Sin DR, cada router haría adyacencia con todos los demás (n²); con DR, todos hablan con él.", "o": ["Reduce el número de adyacencias y el volumen de LSA en redes multiacceso", "Asigna las IP del segmento", "Cifra el tráfico del segmento", "Sustituye al gateway"], "q": "¿Para qué existe el DR? ¿Qué problema resuelve?"}, {"c": 2, "e": "El BDR ya tiene todo sincronizado: asciende al instante y luego se elige quién será el nuevo BDR.", "o": ["El router con menor RID", "El DROther con mayor prioridad, tras una elección completa", "El BDR asciende a DR y se elige un nuevo BDR", "Nadie hasta reiniciar el segmento"], "q": "Si el DR cae, ¿quién toma su lugar?"}, {"c": 3, "e": "La prioridad es por interfaz y va de 0 a 255; por defecto es 1 en redes multiacceso.", "o": ["ospf dr-priority 100", "router ospf priority 100", "ip ospf cost 100", "ip ospf priority 100 (en la interfaz)"], "q": "¿Qué comando cambia la prioridad de una interfaz en OSPF?"}, {"c": 0, "e": "Ver 2-Way entre DROther es sano. La alarma sería un vecino pegado en Init o ExStart.", "o": ["No: entre DROther es el estado normal; solo son Full con DR y BDR", "Sí, indica MTU distinto", "Indica que el vecino está caído", "Sí, hay que reiniciar OSPF"], "q": "En 'show ip ospf neighbor', un vecino aparece como «DROTHER» en estado 2-Way. ¿Es un error?"}, {"c": 0, "e": "Prioridad manda, RID desempata, y 0 descalifica. Y recuerda: sin preemptividad.", "o": ["Mayor prioridad; si empatan, mayor RID; la prioridad 0 queda fuera", "Mayor IP de interfaz, luego hostname", "Menor RID, luego prioridad", "El que tenga el costo menor al área 0"], "q": "Orden de desempate completo para elegir DR:"}], "sub": "Prioridad, Router ID y la regla de no desplazamiento", "title": "OSPF: broadcast y elección DR/BDR"}, {"id": "3.3d", "qs": [{"c": 1, "e": "No tiene que ser una IP alcanzable: es un nombre interno, único, con forma de dirección IPv4.", "o": ["La IP del gateway", "Un identificador de 32 bits con formato de IPv4 que nombra al router en el dominio OSPF", "La dirección MAC de la interfaz", "El número de proceso OSPF"], "q": "El Router ID de OSPF es…"}, {"c": 0, "e": "Las loopback mandan porque nunca se caen; por eso se recomienda fijar el RID a mano.", "o": ["La IP más alta de una loopback activa; si no hay, la IP más alta de una interfaz activa", "Siempre 1.1.1.1", "La IP más baja de sus interfaces", "La IP de la ruta default"], "q": "Sin configuración manual, ¿cómo elige el router su RID al arrancar el proceso?"}, {"c": 1, "e": "Bajo el proceso OSPF: «router-id x.x.x.x». Es la opción prioritaria sobre cualquier IP de interfaz.", "o": ["ip ospf router-id 1.1.1.1 en modo global", "router-id 1.1.1.1, bajo «router ospf»", "ospf id 1.1.1.1", "ip router-id 1.1.1.1"], "q": "¿Qué comando fija el RID de forma explícita?"}, {"c": 3, "e": "El RID se toma al arrancar el proceso; cambiarlo en caliente no surte efecto hasta reiniciarlo.", "o": ["Hay que cambiar también la MAC", "El comando no existe", "El RID nunca puede cambiar", "El cambio aplica al reiniciar el proceso OSPF (clear ip ospf process) o el router"], "q": "Cambias el RID con el comando, pero el vecino sigue viendo el viejo. ¿Por qué?"}, {"c": 1, "e": "RID duplicado = identidad duplicada: el dominio no sabe quién es quién.", "o": ["Que uno se vuelva DR eterno", "Problemas serios: adyacencias inestables y LSA confusos; el RID debe ser único", "Nada, es válido", "Doble velocidad"], "q": "Dos routers con el MISMO Router ID en el dominio OSPF causan…"}, {"c": 0, "e": "«show ip ospf» abre con el proceso y su ID; también se ve en «show ip protocols».", "o": ["show ip ospf (encabezado: «Routing Process … with ID x.x.x.x»)", "show cdp neighbors", "show ip rid", "show version"], "q": "¿Qué comando muestra el RID actual del router?"}, {"c": 2, "e": "Estabilidad ante todo: si el RID cambiara con cada falla de enlace, el dominio viviría recalculando.", "o": ["Son más rápidas", "Son obligatorias en OSPF", "Una loopback no se cae por un cable: el RID queda estable", "Gastan menos CPU"], "q": "¿Por qué se prefieren las loopback para el RID frente a interfaces físicas?"}, {"c": 0, "e": "RID planeado = troubleshooting fácil: ves el número en un vecino y sabes qué router es.", "o": ["Fijarlo manualmente con un esquema ordenado (ej. 1.1.1.1, 2.2.2.2) en todos los routers", "Cambiarlo cada semana", "Dejar que cada router lo improvise", "Usar la misma IP en todos"], "q": "Buena práctica con el Router ID:"}, {"c": 3, "e": "Con prioridades iguales, el RID mayor gana la elección de DR (y también desempata otras decisiones).", "o": ["La tabla ARP", "La velocidad de los enlaces", "El cifrado de los paquetes", "La elección de DR/BDR como criterio de desempate"], "q": "El Router ID influye directamente en…"}], "sub": "La identidad de 32 bits de cada router OSPF", "title": "OSPF: Router ID"}, {"id": "3.4", "qs": [{"c": 0, "e": "Los hosts apuntan a una IP virtual; si el router que la atiende cae, otro toma el relevo sin tocar los equipos.", "o": ["Que los hosts tengan un gateway por defecto redundante que sobrevive a la caída de un router", "El cifrado del tráfico LAN", "La velocidad de los switches", "La falta de direcciones IP"], "q": "¿Qué problema resuelve un FHRP como HSRP o VRRP?"}, {"c": 0, "e": "HSRP = Cisco. VRRP = estándar, útil en ambientes de varios fabricantes.", "o": ["HSRP es propietario de Cisco; VRRP es el estándar abierto (RFC)", "HSRP no usa IP virtual", "VRRP solo funciona en IPv6", "HSRP es el estándar abierto y VRRP es de Cisco"], "q": "Diferencia clave entre HSRP y VRRP:"}, {"c": 2, "e": "En operación estable un grupo tiene un Active (atiende la virtual) y un Standby (listo para tomarla).", "o": ["Backup → Primary → Sync", "Down → Up → Master", "Initial → Learn → Listen → Speak → Standby → Active", "Init → 2-Way → Full"], "q": "Estados por los que pasa un router HSRP hasta ser el activo:"}, {"c": 2, "e": "HSRPv1: 0000.0C07.AC + grupo. VRRP usa 0000.5E00.01 + grupo. Ver la MAC virtual en un ARP delata qué FHRP corre.", "o": ["0000.0C9F.Fxxx", "0000.5E00.01xx", "0000.0C07.ACxx, donde xx es el grupo en hexadecimal", "La MAC física del router activo"], "q": "La MAC virtual de HSRP versión 1 tiene el formato…"}, {"c": 0, "e": "Mayor prioridad = activo. Sin preempt, quien ya es activo se queda aunque llegue uno «mejor».", "o": ["Prioridad 100; gana la mayor, y con «preempt» puede recuperar el rol", "Prioridad 1; gana la menor", "No hay prioridades, es por turnos", "Prioridad 255; gana la menor IP"], "q": "Prioridad por defecto en HSRP y cómo se gana el rol activo:"}, {"c": 0, "e": "«show standby brief» resume grupo, prioridad, estado y la IP virtual por interfaz; en VRRP, «show vrrp brief».", "o": ["show standby brief", "show ip ospf neighbor", "show standby full-config", "show vrrp all"], "q": "¿Qué comando muestra de un vistazo el estado HSRP de todas las interfaces?"}, {"c": 3, "e": "El «IP address owner» en VRRP tiene prioridad 255: nadie le gana la elección.", "o": ["100", "1", "0", "255, y es el master de inmediato"], "q": "En VRRP, el router dueño de la IP virtual (su IP real coincide con la virtual) arranca con prioridad…"}, {"c": 2, "e": "De nada sirve ser el gateway activo si tu salida a Internet cayó: el tracking detecta la falla y degrada la prioridad.", "o": ["Para contar paquetes", "Para apagar el grupo", "Para bajar la prioridad si el enlace WAN cae, y así ceder el rol activo al standby que sí tiene salida", "Para cambiar la MAC virtual"], "q": "¿Para qué sirve el «tracking» de interfaz en HSRP?"}, {"c": 2, "e": "HSRP saluda cada 3 s y declara caído al activo tras 10 s sin escucharlo; VRRP anuncia cada 1 s por defecto.", "o": ["Hello 10 s, hold 40 s", "Hello 1 s, hold 3 s", "Hello 3 s, hold 10 s", "Hello 30 s, hold 90 s"], "q": "Temporizadores por defecto de HSRP:"}], "sub": "Gateway virtual redundante: activo/standby y master/backup", "title": "FHRP: estado operativo de HSRP y VRRP"}];
+var TOTQ=TOPICS.reduce(function(a,t){return a+t.qs.length},0);
+
+var state={best:{},done:{},cur:-1,idx:0,score:0,answered:false};
+var LETTERS=["A","B","C","D"];
+function $(id){return document.getElementById(id)}
+function show(view){
+  ["view-menu","view-quiz","view-result"].forEach(function(v){$(v).classList.remove("active")});
+  $(view).classList.add("active");
+  window.scrollTo(0,0);
+}
+function renderMenu(){
+  var grid=$("topic-grid");grid.innerHTML="";
+  var totalHits=0,doneCount=0;
+  TOPICS.forEach(function(t,i){
+    var best=state.best[i];var done=state.done[i];
+    if(typeof best==="number")totalHits+=best;
+    if(done)doneCount++;
+    var btn=document.createElement("button");btn.type="button";btn.className="topic-card";
+    var status;
+    if(done&&typeof best==="number"){
+      status='<span class="badge done">✓ Completado · '+best+'/9</span><span class="mini-bar"><i style="width:'+Math.round(best/9*100)+'%"></i></span>';
+    }else{
+      status='<span class="badge">Sin empezar · 9 preguntas</span>';
+    }
+    btn.innerHTML='<span class="topic-num">'+t.id+'</span><span class="topic-body"><h3>'+t.title+'</h3><p>'+t.sub+'</p><span class="topic-status">'+status+'</span></span><span class="topic-arrow">›</span>';
+    btn.addEventListener("click",function(){startQuiz(i)});
+    grid.appendChild(btn);
+  });
+  $("total-hits").textContent=totalHits+" / "+TOTQ;
+  $("total-pct").textContent=Math.round(totalHits/TOTQ*100)+"%";
+  $("total-bar").style.width=(totalHits/TOTQ*100)+"%";
+  $("total-label").textContent=doneCount+" de 10 temas completados";
+}
+function startQuiz(i){
+  state.cur=i;state.idx=0;state.score=0;state.answered=false;
+  var t=TOPICS[i];
+  $("quiz-code").textContent=t.id;
+  $("quiz-title").textContent=t.title;
+  show("view-quiz");
+  renderQuestion();
+}
+function renderQuestion(){
+  var t=TOPICS[state.cur];var item=t.qs[state.idx];
+  state.answered=false;
+  $("q-progress").textContent="Pregunta "+(state.idx+1)+" de 9";
+  $("q-score").textContent="Aciertos: "+state.score;
+  $("q-bar").style.width=((state.idx)/9*100)+"%";
+  $("q-text").textContent=item.q;
+  var box=$("q-opts");box.innerHTML="";
+  item.o.forEach(function(opt,oi){
+    var b=document.createElement("button");b.type="button";b.className="opt";
+    b.innerHTML='<span class="letter">'+LETTERS[oi]+'</span><span>'+opt+'</span>';
+    b.addEventListener("click",function(){answer(oi)});
+    box.appendChild(b);
+  });
+  $("q-feedback").className="feedback";
+  $("btn-next").style.display="none";
+}
+function answer(oi){
+  if(state.answered)return;
+  state.answered=true;
+  var t=TOPICS[state.cur];var item=t.qs[state.idx];
+  var ok=(oi===item.c);
+  if(ok)state.score++;
+  var btns=$("q-opts").children;
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled=true;
+    if(k===item.c)btns[k].classList.add("correct");
+    else if(k===oi)btns[k].classList.add("wrong");
+    else btns[k].classList.add("dim");
+  }
+  var fb=$("q-feedback");fb.classList.add("show");fb.classList.add(ok?"ok":"bad");
+  $("q-verdict").textContent=ok?"✓ ¡Correcto!":"✗ Incorrecto — la correcta es "+LETTERS[item.c];
+  $("q-exp").textContent=item.e;
+  $("q-score").textContent="Aciertos: "+state.score;
+  $("q-bar").style.width=((state.idx+1)/9*100)+"%";
+  var nb=$("btn-next");
+  nb.textContent=(state.idx===8)?"Ver resultado →":"Siguiente →";
+  nb.style.display="inline-block";
+  nb.focus();
+}
+function nextQuestion(){
+  if(state.idx<8){state.idx++;renderQuestion();}
+  else{finishQuiz();}
+}
+function finishQuiz(){
+  var i=state.cur;var s=state.score;
+  if(typeof state.best[i]!=="number"||s>state.best[i])state.best[i]=s;
+  state.done[i]=true;
+  var t=TOPICS[i];
+  $("result-code").textContent="TEMA "+t.id+" · "+t.title.toUpperCase();
+  $("result-score").textContent=s;
+  var msg,detail,stars;
+  if(s===9){msg="🏆 ¡Dominio total!";detail="Sacaste 9 de 9 en "+t.title+". Este tema ya es tuyo: pasa al siguiente.";stars="★★★";}
+  else if(s>=7){msg="¡Muy bien! Casi perfecto.";detail="Con "+s+" de 9 ya dominas "+t.title+". Repasa las explicaciones de las que fallaste y quedas listo.";stars="★★☆";}
+  else if(s>=5){msg="Vas bien, pero toca repasar.";detail="Con "+s+" de 9, repasa este tema con el video de la serie y vuelve a intentarlo: las explicaciones de cada pregunta son tu guía.";stars="★☆☆";}
+  else{msg="A volver a ver el video.";detail="Con "+s+" de 9, lo mejor es volver a ver el video de "+t.title+" de la serie CCNA 2027 y reintentar el examen con calma.";stars="☆☆☆";}
+  $("result-stars").textContent=stars;
+  $("result-msg").textContent=msg;
+  $("result-detail").textContent=detail;
+  show("view-result");
+}
+$("btn-next").addEventListener("click",nextQuestion);
+$("btn-back").addEventListener("click",function(){renderMenu();show("view-menu")});
+$("btn-menu2").addEventListener("click",function(){renderMenu();show("view-menu")});
+$("btn-retry").addEventListener("click",function(){startQuiz(state.cur)});
+renderMenu();
+</script>
+</body>
+</html>
